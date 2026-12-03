@@ -20,6 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -37,9 +38,7 @@ public class RealmTokenItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             boolean ok = teleport(serverPlayer, saintTier, false);
-            if (ok) {
-                player.getCooldowns().addCooldown(this, 100);
-            }
+            if (ok) player.getCooldowns().addCooldown(this, 100);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
@@ -50,9 +49,7 @@ public class RealmTokenItem extends Item {
 
         ResourceKey<Level> targetKey = toSaintRealm ? ModDimensions.SAINT_REALM_KEY : ModDimensions.IMMORTAL_REALM_KEY;
         boolean alreadyInTarget = serverPlayer.level().dimension().equals(targetKey);
-        ServerLevel targetLevel = alreadyInTarget
-                ? server.getLevel(Level.OVERWORLD)
-                : server.getLevel(targetKey);
+        ServerLevel targetLevel = alreadyInTarget ? server.getLevel(Level.OVERWORLD) : server.getLevel(targetKey);
 
         if (targetLevel == null) {
             serverPlayer.sendSystemMessage(Component.translatable("message.xiaoxiang_immortal.dimension_missing"));
@@ -73,18 +70,18 @@ public class RealmTokenItem extends Item {
         }
 
         if (!alreadyInTarget) {
-            BlockPos landingPos = new BlockPos(0, 140, 0);
+            targetLevel.getChunk(0, 0);
+            int y = Math.max(72, targetLevel.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0));
+            BlockPos landingPos = new BlockPos(0, y, 0);
             RealmStructureBuilder.buildGrandArrivalPlatform(targetLevel, landingPos, toSaintRealm);
-            serverPlayer.teleportTo(targetLevel, 0.5, 141.0, 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
+            serverPlayer.teleportTo(targetLevel, 0.5, y + 1.0, 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
             serverPlayer.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 200, 0));
             String realm = XiaoxiangCultivationBridge.isAvailable()
                     ? XiaoxiangCultivationBridge.getRealmDisplayName(serverPlayer)
                     : "修士";
-            if (toSaintRealm) {
-                serverPlayer.sendSystemMessage(Component.literal("§d[" + realm + "] 鸿蒙紫气开道，你已降临【鸿蒙紫霄台 · 圣世】！"));
-            } else {
-                serverPlayer.sendSystemMessage(Component.literal("§e[" + realm + "] 仙光接引，你已飞升至【南天飞升台 · 仙界】！"));
-            }
+            serverPlayer.sendSystemMessage(Component.literal(toSaintRealm
+                    ? "§d[" + realm + "] 鸿蒙紫气开道，你已降临【鸿蒙紫霄台 · 圣世】！"
+                    : "§e[" + realm + "] 仙光接引，你已飞升至【南天飞升台 · 仙界】！"));
         } else {
             BlockPos spawnPos = targetLevel.getSharedSpawnPos();
             serverPlayer.teleportTo(targetLevel, spawnPos.getX() + 0.5, spawnPos.getY() + 1.0, spawnPos.getZ() + 0.5,
@@ -98,10 +95,6 @@ public class RealmTokenItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        if (saintTier) {
-            tooltip.add(Component.translatable("tooltip.xiaoxiang_immortal.saint_token"));
-        } else {
-            tooltip.add(Component.translatable("tooltip.xiaoxiang_immortal.ascension_token"));
-        }
+        tooltip.add(Component.translatable(saintTier ? "tooltip.xiaoxiang_immortal.saint_token" : "tooltip.xiaoxiang_immortal.ascension_token"));
     }
 }

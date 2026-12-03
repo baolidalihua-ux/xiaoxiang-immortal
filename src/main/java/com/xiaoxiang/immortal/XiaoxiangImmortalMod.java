@@ -7,6 +7,7 @@ import com.xiaoxiang.immortal.event.SaintScriptureEvents;
 import com.xiaoxiang.immortal.registry.ModBlocks;
 import com.xiaoxiang.immortal.registry.ModCreativeTabs;
 import com.xiaoxiang.immortal.registry.ModItems;
+import com.xiaoxiang.immortal.world.AsyncStructureQueue;
 import com.xiaoxiang.immortal.world.RealmWorldContentHandler;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -27,6 +28,7 @@ public class XiaoxiangImmortalMod {
         MinecraftForge.EVENT_BUS.register(ImmortalLootEvents.class);
         MinecraftForge.EVENT_BUS.register(RealmWorldContentHandler.class);
         MinecraftForge.EVENT_BUS.register(SaintScriptureEvents.class);
+        MinecraftForge.EVENT_BUS.register(AsyncStructureQueue.class);
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
     }
 

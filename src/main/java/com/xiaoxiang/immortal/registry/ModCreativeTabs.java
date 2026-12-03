@@ -27,6 +27,10 @@ public class ModCreativeTabs {
                         output.accept(ModItems.HONGMENG_SAINT_SWORD.get());
                         output.accept(ModItems.NINE_TURN_IMMORTAL_PILL.get());
                         output.accept(ModItems.HONGMENG_SAINT_PILL.get());
+                        output.accept(ModItems.IMMORTAL_LOTUS.get());
+                        output.accept(ModItems.IMMORTAL_LOTUS_SEEDS.get());
+                        output.accept(ModItems.HONGMENG_HERB.get());
+                        output.accept(ModItems.HONGMENG_HERB_SEEDS.get());
                         output.accept(ModItems.IMMORTAL_JADE_BLOCK_ITEM.get());
                         output.accept(ModItems.IMMORTAL_JADE_ORE_ITEM.get());
                         output.accept(ModItems.HONGMENG_STONE_ITEM.get());

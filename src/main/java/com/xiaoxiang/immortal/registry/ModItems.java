@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -56,7 +57,9 @@ public class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200, 2), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 1200, 0), 1.0F)
                             .build()),
-                    200.0, 50.0, "§e服下九转仙丹，仙道灵气 +200，修为精进 +50！")
+                    600.0, 180.0, 50.0,
+                    "§e服下九转仙丹：灵气 +600，修为 +180，寿元 +50 年！",
+                    "§e仙品丹药（可于原版炼丹炉用九霄仙莲炼制）：灵气+600、修为+180、寿元+50年")
     );
 
     public static final RegistryObject<Item> HONGMENG_SAINT_PILL = ITEMS.register(
@@ -70,7 +73,9 @@ public class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 3), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 2), 1.0F)
                             .build()),
-                    1000.0, 300.0, "§d炼化鸿蒙圣丹，圣元灵气 +1000，大道修为 +300！")
+                    3000.0, 1000.0, 200.0,
+                    "§d炼化鸿蒙圣丹：圣元灵气 +3000，大道修为 +1000，寿元 +200 年！",
+                    "§d圣品丹药（可于原版炼丹炉用鸿蒙道果草炼制）：灵气+3000、修为+1000、寿元+200年")
     );
 
     public static final RegistryObject<Item> TAIXU_IMMORTAL_SWORD = ITEMS.register(
@@ -83,7 +88,6 @@ public class ModItems {
             () -> new ImmortalSwordItem(SAINT_TIER, 14, -1.8F, new Item.Properties().rarity(Rarity.EPIC), true)
     );
 
-    // 3 Supreme Chaos-Dao Saint Scriptures
     public static final RegistryObject<Item> TAICHU_STAR_SCRIPTURE = ITEMS.register(
             "taichu_star_scripture",
             () -> new SaintScriptureItem(
@@ -115,6 +119,27 @@ public class ModItems {
                     "脚踏金莲波纹、不灭金身抵挡致命伤（60秒冷却）",
                     "【混元净世莲】绽放金莲法阵，回血+500灵气并震退八荒"
             )
+    );
+
+    // Spiritual crops & seeds
+    public static final RegistryObject<Item> IMMORTAL_LOTUS = ITEMS.register(
+            "immortal_lotus",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final RegistryObject<Item> IMMORTAL_LOTUS_SEEDS = ITEMS.register(
+            "immortal_lotus_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.IMMORTAL_LOTUS_CROP.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final RegistryObject<Item> HONGMENG_HERB = ITEMS.register(
+            "hongmeng_herb",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC))
+    );
+
+    public static final RegistryObject<Item> HONGMENG_HERB_SEEDS = ITEMS.register(
+            "hongmeng_herb_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.HONGMENG_HERB_CROP.get(), new Item.Properties().rarity(Rarity.RARE))
     );
 
     public static final RegistryObject<Item> IMMORTAL_JADE_BLOCK_ITEM = ITEMS.register(

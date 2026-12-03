@@ -1,7 +1,9 @@
 package com.xiaoxiang.immortal.registry;
 
 import com.xiaoxiang.immortal.XiaoxiangImmortalMod;
+import com.xiaoxiang.immortal.block.SpiritualCropBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -41,5 +43,21 @@ public class ModBlocks {
                     .sound(SoundType.AMETHYST)
                     .lightLevel(state -> 14)
                     .requiresCorrectToolForDrops())
+    );
+
+    public static final RegistryObject<Block> IMMORTAL_LOTUS_CROP = BLOCKS.register(
+            "immortal_lotus_crop",
+            () -> new SpiritualCropBlock(
+                    BlockBehaviour.Properties.copy(Blocks.WHEAT).lightLevel(s -> 7),
+                    ModItems.IMMORTAL_LOTUS_SEEDS
+            )
+    );
+
+    public static final RegistryObject<Block> HONGMENG_HERB_CROP = BLOCKS.register(
+            "hongmeng_herb_crop",
+            () -> new SpiritualCropBlock(
+                    BlockBehaviour.Properties.copy(Blocks.WHEAT).lightLevel(s -> 10),
+                    ModItems.HONGMENG_HERB_SEEDS
+            )
     );
 }
