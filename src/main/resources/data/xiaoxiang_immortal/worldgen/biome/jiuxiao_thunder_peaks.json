@@ -1,6 +1,6 @@
 {
-  "temperature": 0.6,
-  "downfall": 0.0,
+  "temperature": 0.55,
+  "downfall": 0.3,
   "has_precipitation": false,
   "effects": {
     "sky_color": 6778328,
@@ -13,18 +13,11 @@
       "options": {
         "type": "minecraft:electric_spark"
       },
-      "probability": 0.005
+      "probability": 0.004
     }
   },
   "spawners": {
-    "monster": [
-      {
-        "type": "minecraft:phantom",
-        "weight": 8,
-        "minCount": 1,
-        "maxCount": 2
-      }
-    ],
+    "monster": [],
     "creature": [],
     "ambient": [],
     "axolotls": [],
@@ -34,16 +27,44 @@
     "misc": []
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
   "features": [
     [],
-    [],
-    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
     [],
     [],
     [],
     [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
       "xiaoxiang_immortal:immortal_jade_ore_vein"
-    ]
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:trees_taiga",
+      "minecraft:patch_grass_taiga"
+    ],
+    []
   ]
 }

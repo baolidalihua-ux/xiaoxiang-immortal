@@ -1,0 +1,24 @@
+{
+  "type": "xiaoxiang_cultivation:alchemy",
+  "translation_key": "item.xiaoxiang_immortal.nine_turn_immortal_pill",
+  "sort_order": 120,
+  "failure_recovery": 0.15,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:immortal_lotus",
+      "count": 6
+    },
+    {
+      "item": "xiaoxiang_immortal:immortal_jade_block",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_pill": 3200,
+  "outputs": {
+    "low": "xiaoxiang_immortal:nine_turn_immortal_pill",
+    "mid": "xiaoxiang_immortal:nine_turn_immortal_pill",
+    "high": "xiaoxiang_immortal:nine_turn_immortal_pill",
+    "supreme": "xiaoxiang_immortal:nine_turn_immortal_pill",
+    "immortal": "xiaoxiang_immortal:nine_turn_immortal_pill"
+  }
+}

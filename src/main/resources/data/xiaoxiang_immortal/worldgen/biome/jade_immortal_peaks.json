@@ -1,6 +1,6 @@
 {
   "temperature": 0.7,
-  "downfall": 0.0,
+  "downfall": 0.4,
   "has_precipitation": false,
   "effects": {
     "sky_color": 8968191,
@@ -13,7 +13,7 @@
       "options": {
         "type": "minecraft:end_rod"
       },
-      "probability": 0.004
+      "probability": 0.003
     }
   },
   "spawners": {
@@ -21,7 +21,7 @@
     "creature": [
       {
         "type": "minecraft:allay",
-        "weight": 10,
+        "weight": 8,
         "minCount": 1,
         "maxCount": 3
       }
@@ -34,16 +34,46 @@
     "misc": []
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
   "features": [
     [],
-    [],
-    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
     [],
     [],
     [],
     [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
       "xiaoxiang_immortal:immortal_jade_ore_vein"
-    ]
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:trees_cherry",
+      "minecraft:trees_birch",
+      "minecraft:flower_cherry",
+      "minecraft:patch_grass_forest"
+    ],
+    []
   ]
 }

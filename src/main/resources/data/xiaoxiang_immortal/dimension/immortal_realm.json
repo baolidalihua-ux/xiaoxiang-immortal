@@ -2,7 +2,7 @@
   "type": "xiaoxiang_immortal:immortal_realm",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "minecraft:floating_islands",
+    "settings": "minecraft:overworld",
     "biome_source": {
       "type": "minecraft:multi_noise",
       "biomes": [
@@ -22,7 +22,7 @@
           "biome": "xiaoxiang_immortal:yaochi_lotus_sea",
           "parameters": {
             "temperature": 0.3,
-            "humidity": 0.6,
+            "humidity": 0.5,
             "continentalness": -0.2,
             "erosion": 0.2,
             "weirdness": 0.0,
@@ -33,9 +33,9 @@
         {
           "biome": "xiaoxiang_immortal:jiuxiao_thunder_peaks",
           "parameters": {
-            "temperature": -0.4,
-            "humidity": -0.4,
-            "continentalness": 0.4,
+            "temperature": -0.35,
+            "humidity": -0.35,
+            "continentalness": 0.35,
             "erosion": -0.3,
             "weirdness": 0.2,
             "depth": 0.0,

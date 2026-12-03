@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "crop": "xiaoxiang_immortal:block/hongmeng_herb_stage3"
+  }
+}

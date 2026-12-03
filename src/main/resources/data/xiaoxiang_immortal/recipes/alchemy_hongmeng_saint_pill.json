@@ -1,0 +1,28 @@
+{
+  "type": "xiaoxiang_cultivation:alchemy",
+  "translation_key": "item.xiaoxiang_immortal.hongmeng_saint_pill",
+  "sort_order": 121,
+  "failure_recovery": 0.15,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:hongmeng_herb",
+      "count": 6
+    },
+    {
+      "item": "xiaoxiang_immortal:hongmeng_stone",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:nine_turn_immortal_pill",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_pill": 8000,
+  "outputs": {
+    "low": "xiaoxiang_immortal:hongmeng_saint_pill",
+    "mid": "xiaoxiang_immortal:hongmeng_saint_pill",
+    "high": "xiaoxiang_immortal:hongmeng_saint_pill",
+    "supreme": "xiaoxiang_immortal:hongmeng_saint_pill",
+    "immortal": "xiaoxiang_immortal:hongmeng_saint_pill"
+  }
+}

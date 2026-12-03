@@ -1,6 +1,6 @@
 {
-  "temperature": 0.9,
-  "downfall": 0.0,
+  "temperature": 0.85,
+  "downfall": 0.1,
   "has_precipitation": false,
   "effects": {
     "sky_color": 2756926,
@@ -13,18 +13,11 @@
       "options": {
         "type": "minecraft:reverse_portal"
       },
-      "probability": 0.01
+      "probability": 0.008
     }
   },
   "spawners": {
-    "monster": [
-      {
-        "type": "minecraft:enderman",
-        "weight": 10,
-        "minCount": 1,
-        "maxCount": 3
-      }
-    ],
+    "monster": [],
     "creature": [],
     "ambient": [],
     "axolotls": [],
@@ -34,16 +27,44 @@
     "misc": []
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
   "features": [
     [],
-    [],
-    [],
+    [
+      "minecraft:lake_lava_underground"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
     [],
     [],
     [],
     [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
       "xiaoxiang_immortal:hongmeng_stone_vein"
-    ]
+    ],
+    [],
+    [
+      "minecraft:spring_water"
+    ],
+    [
+      "minecraft:trees_old_growth_spruce_taiga",
+      "minecraft:patch_grass_taiga"
+    ],
+    []
   ]
 }

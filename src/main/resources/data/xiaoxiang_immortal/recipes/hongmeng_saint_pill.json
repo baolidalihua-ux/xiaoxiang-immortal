@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " H ",
+    "HHH",
     "HPH",
-    " H "
+    "HHH"
   ],
   "key": {
     "H": {
-      "item": "xiaoxiang_immortal:hongmeng_stone"
+      "item": "xiaoxiang_immortal:hongmeng_herb"
     },
     "P": {
       "item": "xiaoxiang_immortal:nine_turn_immortal_pill"

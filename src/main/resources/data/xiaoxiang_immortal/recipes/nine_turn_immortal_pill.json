@@ -1,13 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "GGG",
-    "GAG",
-    "GGG"
+    "LLL",
+    "LAL",
+    "LLL"
   ],
   "key": {
-    "G": {
-      "item": "minecraft:gold_nugget"
+    "L": {
+      "item": "xiaoxiang_immortal:immortal_lotus"
     },
     "A": {
       "item": "minecraft:golden_apple"
