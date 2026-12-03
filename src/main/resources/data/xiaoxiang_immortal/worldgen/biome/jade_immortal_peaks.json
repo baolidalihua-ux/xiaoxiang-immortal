@@ -1,0 +1,49 @@
+{
+  "temperature": 0.7,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "effects": {
+    "sky_color": 8968191,
+    "fog_color": 13889279,
+    "water_color": 4180988,
+    "water_fog_color": 329011,
+    "grass_color": 6742170,
+    "foliage_color": 5890960,
+    "particle": {
+      "options": {
+        "type": "minecraft:end_rod"
+      },
+      "probability": 0.004
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [
+      {
+        "type": "minecraft:allay",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "xiaoxiang_immortal:immortal_jade_ore_vein"
+    ]
+  ]
+}

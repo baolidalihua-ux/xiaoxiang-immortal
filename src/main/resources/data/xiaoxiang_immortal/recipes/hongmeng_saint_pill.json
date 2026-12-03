@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "HPH",
+    " H "
+  ],
+  "key": {
+    "H": {
+      "item": "xiaoxiang_immortal:hongmeng_stone"
+    },
+    "P": {
+      "item": "xiaoxiang_immortal:nine_turn_immortal_pill"
+    }
+  },
+  "result": {
+    "item": "xiaoxiang_immortal:hongmeng_saint_pill",
+    "count": 1
+  }
+}

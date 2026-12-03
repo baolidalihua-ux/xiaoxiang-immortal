@@ -1,0 +1,42 @@
+{
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "effects": {
+    "sky_color": 5580448,
+    "fog_color": 9985240,
+    "water_color": 11558399,
+    "water_fog_color": 3214665,
+    "grass_color": 12492510,
+    "foliage_color": 14198490,
+    "particle": {
+      "options": {
+        "type": "minecraft:enchant"
+      },
+      "probability": 0.008
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "xiaoxiang_immortal:hongmeng_stone_vein"
+    ]
+  ]
+}

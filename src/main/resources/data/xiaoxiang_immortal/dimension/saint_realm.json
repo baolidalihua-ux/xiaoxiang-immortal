@@ -1,0 +1,36 @@
+{
+  "type": "xiaoxiang_immortal:saint_realm",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:floating_islands",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "xiaoxiang_immortal:hongmeng_saint_sanctum",
+          "parameters": {
+            "temperature": 0.2,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "xiaoxiang_immortal:chaos_primordial_abyss",
+          "parameters": {
+            "temperature": -0.3,
+            "humidity": 0.0,
+            "continentalness": 0.3,
+            "erosion": -0.2,
+            "weirdness": 0.3,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

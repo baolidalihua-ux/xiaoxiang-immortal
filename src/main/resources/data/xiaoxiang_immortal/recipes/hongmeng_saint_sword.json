@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    " H ",
+    " T "
+  ],
+  "key": {
+    "H": {
+      "item": "xiaoxiang_immortal:hongmeng_stone"
+    },
+    "T": {
+      "item": "xiaoxiang_immortal:taixu_immortal_sword"
+    }
+  },
+  "result": {
+    "item": "xiaoxiang_immortal:hongmeng_saint_sword",
+    "count": 1
+  }
+}

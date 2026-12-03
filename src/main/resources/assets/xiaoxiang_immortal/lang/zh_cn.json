@@ -1,0 +1,19 @@
+{
+  "itemGroup.xiaoxiang_immortal": "小翔修仙：仙道与圣世",
+  "item.xiaoxiang_immortal.ascension_token": "飞升令（仙界）",
+  "item.xiaoxiang_immortal.saint_token": "圣界令（圣世）",
+  "item.xiaoxiang_immortal.nine_turn_immortal_pill": "九转仙丹",
+  "item.xiaoxiang_immortal.hongmeng_saint_pill": "鸿蒙圣丹",
+  "item.xiaoxiang_immortal.taixu_immortal_sword": "太虚仙剑",
+  "item.xiaoxiang_immortal.hongmeng_saint_sword": "鸿蒙圣剑",
+  "item.xiaoxiang_immortal.taichu_star_scripture": "《太初星河圣典》",
+  "item.xiaoxiang_immortal.hongmeng_thunder_scripture": "《鸿蒙劫雷真经》",
+  "item.xiaoxiang_immortal.hunyuan_immortal_scripture": "《混元不灭道章》",
+  "block.xiaoxiang_immortal.immortal_jade_block": "仙玉块",
+  "block.xiaoxiang_immortal.immortal_jade_ore": "仙玉灵矿",
+  "block.xiaoxiang_immortal.hongmeng_stone": "鸿蒙圣石",
+  "tooltip.xiaoxiang_immortal.ascension_token": "§b右键使用：仙道修士（散仙/人仙及以上）飞升【仙界】或返回主世界",
+  "tooltip.xiaoxiang_immortal.saint_token": "§d右键使用：圣世修士（圣人境及以上）步入【圣世】或返回主世界",
+  "message.xiaoxiang_immortal.returned": "§a仙光一闪，你已返回【人界（主世界）】。",
+  "message.xiaoxiang_immortal.dimension_missing": "§c目标维度尚未加载，请检查模组配置。"
+}

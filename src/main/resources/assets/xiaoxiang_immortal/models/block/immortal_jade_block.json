@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "xiaoxiang_immortal:block/immortal_jade_block"
+  }
+}

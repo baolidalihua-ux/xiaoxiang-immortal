@@ -1,0 +1,19 @@
+{
+  "itemGroup.xiaoxiang_immortal": "Xiaoxiang: Immortal & Saint Realms",
+  "item.xiaoxiang_immortal.ascension_token": "Ascension Token (Immortal Realm)",
+  "item.xiaoxiang_immortal.saint_token": "Saint Token (Saint Realm)",
+  "item.xiaoxiang_immortal.nine_turn_immortal_pill": "Nine-Turn Immortal Pill",
+  "item.xiaoxiang_immortal.hongmeng_saint_pill": "Hongmeng Saint Pill",
+  "item.xiaoxiang_immortal.taixu_immortal_sword": "Taixu Immortal Sword",
+  "item.xiaoxiang_immortal.hongmeng_saint_sword": "Hongmeng Saint Sword",
+  "item.xiaoxiang_immortal.taichu_star_scripture": "Taichu Star River Scripture",
+  "item.xiaoxiang_immortal.hongmeng_thunder_scripture": "Hongmeng Tribulation Thunder Sutra",
+  "item.xiaoxiang_immortal.hunyuan_immortal_scripture": "Hunyuan Undying Dao Chapter",
+  "block.xiaoxiang_immortal.immortal_jade_block": "Immortal Jade Block",
+  "block.xiaoxiang_immortal.immortal_jade_ore": "Immortal Jade Ore",
+  "block.xiaoxiang_immortal.hongmeng_stone": "Hongmeng Saint Stone",
+  "tooltip.xiaoxiang_immortal.ascension_token": "§bRight-click to ascend to the Immortal Realm (Immortal Dao+)",
+  "tooltip.xiaoxiang_immortal.saint_token": "§dRight-click to enter the Saint Realm (Saint+)",
+  "message.xiaoxiang_immortal.returned": "§aYou returned to the Overworld.",
+  "message.xiaoxiang_immortal.dimension_missing": "§cTarget dimension not found."
+}

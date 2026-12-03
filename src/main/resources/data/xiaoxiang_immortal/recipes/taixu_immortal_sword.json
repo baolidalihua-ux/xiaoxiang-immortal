@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " J ",
+    " J ",
+    " S "
+  ],
+  "key": {
+    "J": {
+      "item": "xiaoxiang_immortal:immortal_jade_block"
+    },
+    "S": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "xiaoxiang_immortal:taixu_immortal_sword",
+    "count": 1
+  }
+}
