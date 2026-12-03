@@ -227,13 +227,29 @@ public class RealmStructureBuilder {
             }
         }
 
-        // Alchemy Furnace & Spiritual Herb Garden on West Tier-1 Wing (x:-20..-14, z:23..29)
-        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(-18, 3, 18), resolveNativeBlockOr("alchemy_furnace", Blocks.CAULDRON.defaultBlockState())));
+        // Native Xiaoxiang Sect Facilities (宗门核心、任务板、仙品阵盘、聚灵阵旗、护宗大阵旗、炼丹炉核心、炼器炉核心、法术台、符箓台、仙品灵田、蒲团!)
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(0, 25, -27), resolveNativeBlockOr("sect_core", pal.gold())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(0, 3, 24), resolveNativeBlockOr("sect_task_board", Blocks.LECTERN.defaultBlockState())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(0, 3, 19), resolveNativeBlockOr("immortal_formation_core_plate", pal.jade())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(-5, 3, 19), resolveNativeBlockOr("immortal_qi_gathering_flag", pal.light())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(5, 3, 19), resolveNativeBlockOr("immortal_sect_protection_flag", pal.light())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(0, 3, 14), resolveNativeBlockOr("immortal_spirit_vein_core", pal.jade())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(0, 13, -6), resolveNativeBlockOr("spirit_vein_spring", pal.jade())));
+        // East Wing: Refining Core & Spell/Talisman Tables + Cushions
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(18, 3, 18), resolveNativeBlockOr("refining_core", Blocks.ANVIL.defaultBlockState())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(21, 14, -7), resolveNativeBlockOr("spell_table", Blocks.ENCHANTING_TABLE.defaultBlockState())));
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(23, 14, -7), resolveNativeBlockOr("talisman_table", Blocks.CARTOGRAPHY_TABLE.defaultBlockState())));
+        for (int cx = -3; cx <= 3; cx += 2) {
+            ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx, 13, -10), resolveNativeBlockOr("cushion", Blocks.RED_CARPET.defaultBlockState())));
+        }
+        // West Wing: Native Alchemy Core & Immortal Spirit Field Herb Garden!
+        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(-18, 3, 18), resolveNativeBlockOr("alchemy_core", Blocks.CAULDRON.defaultBlockState())));
+        BlockState spiritField = resolveNativeBlockOr("immortal_spirit_field", Blocks.FARMLAND.defaultBlockState());
         for (int dx = -19; dx <= -13; dx++) {
             for (int dz = 24; dz <= 29; dz++) {
                 if (dx == -16 && dz == 26) ops.add(new AsyncStructureQueue.BlockOp(origin.offset(dx, 2, dz), Blocks.WATER.defaultBlockState()));
                 else if (!ruined || rand.nextFloat() < 0.6f) {
-                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(dx, 2, dz), Blocks.FARMLAND.defaultBlockState()));
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(dx, 2, dz), spiritField));
                     ops.add(new AsyncStructureQueue.BlockOp(origin.offset(dx, 3, dz), herbState));
                 }
             }

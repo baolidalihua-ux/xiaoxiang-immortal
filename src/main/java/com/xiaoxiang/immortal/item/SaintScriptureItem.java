@@ -54,7 +54,9 @@ public class SaintScriptureItem extends Item {
             ServerLevel sLevel = serverPlayer.serverLevel();
             if (player.isShiftKeyDown()) {
                 SaintScriptureEvents.setActiveArt(serverPlayer, artId);
-                serverPlayer.sendSystemMessage(Component.literal("§d【无上圣法参悟】已将主修圣法切换为 §e" + title + "§d！周身大道异象已展开。"));
+                String nativeGranted = XiaoxiangCultivationBridge.grantNativeTechniqueAndSpells(serverPlayer, artId);
+                String extra = nativeGranted.isEmpty() ? "" : (" §a已同步录入修真面板：" + nativeGranted);
+                serverPlayer.sendSystemMessage(Component.literal("§d【无上圣法参悟】已参悟 §e" + title + "§d！" + extra));
                 sLevel.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.2, player.getZ(), 40, 1.2, 1.2, 1.2, 0.08);
                 sLevel.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.2F);
                 player.getCooldowns().addCooldown(this, 30);
