@@ -1,0 +1,120 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:taichu_star_scripture",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_thunder_scripture",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hunyuan_immortal_scripture",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:void_time_scripture",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "xiaoxiang_cultivation:chests/secret_immortal"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_saint_pill",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_herb_seeds",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_stone",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_saint_sword",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.65
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:spell_chaos_meteor",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:spell_saint_domain",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:spell_dao_annihilation",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

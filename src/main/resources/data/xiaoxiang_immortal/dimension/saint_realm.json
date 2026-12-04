@@ -9,7 +9,7 @@
         {
           "biome": "xiaoxiang_immortal:hongmeng_saint_sanctum",
           "parameters": {
-            "temperature": 0.2,
+            "temperature": 0.1,
             "humidity": 0.0,
             "continentalness": 0.0,
             "erosion": 0.0,
@@ -21,11 +21,35 @@
         {
           "biome": "xiaoxiang_immortal:chaos_primordial_abyss",
           "parameters": {
-            "temperature": -0.3,
-            "humidity": 0.0,
+            "temperature": -0.6,
+            "humidity": -0.2,
             "continentalness": 0.3,
-            "erosion": -0.2,
-            "weirdness": 0.3,
+            "erosion": -0.3,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "xiaoxiang_immortal:taixu_crystal_sea",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.7,
+            "continentalness": -0.3,
+            "erosion": 0.3,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "xiaoxiang_immortal:saint_ruins_wasteland",
+          "parameters": {
+            "temperature": 0.65,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.2,
+            "weirdness": 0.0,
             "depth": 0.0,
             "offset": 0.0
           }

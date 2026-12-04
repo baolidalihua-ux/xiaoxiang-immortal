@@ -1,0 +1,34 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "recipe.xiaoxiang_immortal.immortal_crown",
+  "sort_order": 921,
+  "category": "armor",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_8",
+  "difficulty": 3,
+  "max_result_tier": "immortal",
+  "duration_ticks": 1000,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:immortal_jade_block",
+      "count": 5
+    },
+    {
+      "item": "primordial_xiaoxiang_bridge:celestial_stone",
+      "count": 3
+    },
+    {
+      "item": "xiaoxiang_cultivation:xuan_iron",
+      "count": 4
+    }
+  ],
+  "qi_cost_per_item": 500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:immortal_crown",
+    "mid": "xiaoxiang_immortal:immortal_crown",
+    "high": "xiaoxiang_immortal:immortal_crown",
+    "supreme": "xiaoxiang_immortal:immortal_crown",
+    "immortal": "xiaoxiang_immortal:immortal_crown"
+  }
+}

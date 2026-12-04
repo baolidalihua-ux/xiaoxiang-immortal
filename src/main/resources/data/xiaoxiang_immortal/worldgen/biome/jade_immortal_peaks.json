@@ -1,5 +1,5 @@
 {
-  "temperature": 0.7,
+  "temperature": 0.65,
   "downfall": 0.4,
   "has_precipitation": false,
   "effects": {
@@ -13,19 +13,12 @@
       "options": {
         "type": "minecraft:end_rod"
       },
-      "probability": 0.003
+      "probability": 0.002
     }
   },
   "spawners": {
     "monster": [],
-    "creature": [
-      {
-        "type": "minecraft:allay",
-        "weight": 8,
-        "minCount": 1,
-        "maxCount": 3
-      }
-    ],
+    "creature": [],
     "ambient": [],
     "axolotls": [],
     "underground_water_creature": [],
@@ -69,9 +62,8 @@
       "minecraft:spring_water"
     ],
     [
-      "minecraft:trees_cherry",
       "minecraft:trees_birch",
-      "minecraft:flower_cherry",
+      "minecraft:flower_default",
       "minecraft:patch_grass_forest"
     ],
     []

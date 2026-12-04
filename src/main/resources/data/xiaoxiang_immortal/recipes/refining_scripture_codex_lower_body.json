@@ -1,0 +1,39 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.scripture_codex_lower_body",
+  "required_refining_rank": "rank_9",
+  "qi_cost_per_item": 1500,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_cultivation:wushuang_refining_scroll",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:sixiang_refining_scroll",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:guiyuan_refining_scroll",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:bumie_refining_scroll",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:duoling_refining_scroll",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_sky_devouring",
+      "count": 1
+    }
+  ],
+  "outputs": {
+    "low": "xiaoxiang_immortal:scripture_codex_lower_body",
+    "mid": "xiaoxiang_immortal:scripture_codex_lower_body",
+    "high": "xiaoxiang_immortal:scripture_codex_lower_body",
+    "supreme": "xiaoxiang_immortal:scripture_codex_lower_body",
+    "immortal": "xiaoxiang_immortal:scripture_codex_lower_body"
+  }
+}

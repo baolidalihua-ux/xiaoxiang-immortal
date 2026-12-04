@@ -1,0 +1,46 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.spell_codex_lower",
+  "sort_order": 961,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_9",
+  "difficulty": 4,
+  "max_result_tier": "immortal",
+  "duration_ticks": 2400,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_cultivation:spell_book_fireball",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:spell_book_immortal_incantation",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:spell_book_qi_shield",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:spell_book_spirit_vision",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:custom_spell_book",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:spell_wheel_expansion_seal",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_item": 1500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:spell_codex_lower",
+    "mid": "xiaoxiang_immortal:spell_codex_lower",
+    "high": "xiaoxiang_immortal:spell_codex_lower",
+    "supreme": "xiaoxiang_immortal:spell_codex_lower",
+    "immortal": "xiaoxiang_immortal:spell_codex_lower"
+  }
+}

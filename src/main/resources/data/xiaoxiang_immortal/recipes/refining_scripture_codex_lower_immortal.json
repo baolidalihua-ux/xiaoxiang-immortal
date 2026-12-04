@@ -1,0 +1,39 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.scripture_codex_lower_immortal",
+  "required_refining_rank": "rank_9",
+  "qi_cost_per_item": 1500,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_cultivation:technique_book_immortal_body",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_celestial_immortal",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_five_element_chaos_art",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_nine_heavens_thunder",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_wanjian_guixu",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_zixiao_shenlei",
+      "count": 1
+    }
+  ],
+  "outputs": {
+    "low": "xiaoxiang_immortal:scripture_codex_lower_immortal",
+    "mid": "xiaoxiang_immortal:scripture_codex_lower_immortal",
+    "high": "xiaoxiang_immortal:scripture_codex_lower_immortal",
+    "supreme": "xiaoxiang_immortal:scripture_codex_lower_immortal",
+    "immortal": "xiaoxiang_immortal:scripture_codex_lower_immortal"
+  }
+}

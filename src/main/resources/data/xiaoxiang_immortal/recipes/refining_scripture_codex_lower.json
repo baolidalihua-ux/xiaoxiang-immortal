@@ -1,0 +1,27 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.scripture_codex_lower",
+  "required_refining_rank": "rank_9",
+  "qi_cost_per_item": 1500,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:scripture_codex_lower_immortal",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:scripture_codex_lower_supreme",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:scripture_codex_lower_body",
+      "count": 1
+    }
+  ],
+  "outputs": {
+    "low": "xiaoxiang_immortal:scripture_codex_lower",
+    "mid": "xiaoxiang_immortal:scripture_codex_lower",
+    "high": "xiaoxiang_immortal:scripture_codex_lower",
+    "supreme": "xiaoxiang_immortal:scripture_codex_lower",
+    "immortal": "xiaoxiang_immortal:scripture_codex_lower"
+  }
+}

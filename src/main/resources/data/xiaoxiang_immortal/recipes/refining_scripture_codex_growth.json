@@ -1,0 +1,34 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.scripture_codex_growth",
+  "sort_order": 954,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_9",
+  "difficulty": 4,
+  "max_result_tier": "immortal",
+  "duration_ticks": 2400,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:growth_sword_heart_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:growth_body_tempering_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:growth_star_devour_scripture",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_item": 1500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:scripture_codex_growth",
+    "mid": "xiaoxiang_immortal:scripture_codex_growth",
+    "high": "xiaoxiang_immortal:scripture_codex_growth",
+    "supreme": "xiaoxiang_immortal:scripture_codex_growth",
+    "immortal": "xiaoxiang_immortal:scripture_codex_growth"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.all_scriptures_unity",
+  "sort_order": 955,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_9",
+  "difficulty": 4,
+  "max_result_tier": "immortal",
+  "duration_ticks": 2400,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:scripture_codex_lower",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:scripture_codex_immortal",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:scripture_codex_saint",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:scripture_codex_growth",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_item": 1500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:all_scriptures_unity",
+    "mid": "xiaoxiang_immortal:all_scriptures_unity",
+    "high": "xiaoxiang_immortal:all_scriptures_unity",
+    "supreme": "xiaoxiang_immortal:all_scriptures_unity",
+    "immortal": "xiaoxiang_immortal:all_scriptures_unity"
+  }
+}

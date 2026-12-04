@@ -1,0 +1,32 @@
+{
+  "type": "xiaoxiang_cultivation:alchemy",
+  "translation_key": "item.xiaoxiang_immortal.guiyi_pill",
+  "sort_order": 205,
+  "failure_recovery": 0.2,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:guiyi_embryo_mortal",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:guiyi_embryo_ascend",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:guiyi_embryo_origin",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:guiyi_embryo_saint",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_pill": 5000,
+  "outputs": {
+    "low": "xiaoxiang_immortal:guiyi_pill",
+    "mid": "xiaoxiang_immortal:guiyi_pill",
+    "high": "xiaoxiang_immortal:guiyi_pill",
+    "supreme": "xiaoxiang_immortal:guiyi_pill",
+    "immortal": "xiaoxiang_immortal:guiyi_pill"
+  }
+}

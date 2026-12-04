@@ -1,0 +1,32 @@
+{
+  "type": "xiaoxiang_cultivation:alchemy",
+  "translation_key": "item.xiaoxiang_immortal.guiyi_embryo_saint",
+  "sort_order": 204,
+  "failure_recovery": 0.2,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:nine_turn_immortal_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:hongmeng_saint_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:blood_spirit_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:bone_changing_pill",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_pill": 3000,
+  "outputs": {
+    "low": "xiaoxiang_immortal:guiyi_embryo_saint",
+    "mid": "xiaoxiang_immortal:guiyi_embryo_saint",
+    "high": "xiaoxiang_immortal:guiyi_embryo_saint",
+    "supreme": "xiaoxiang_immortal:guiyi_embryo_saint",
+    "immortal": "xiaoxiang_immortal:guiyi_embryo_saint"
+  }
+}

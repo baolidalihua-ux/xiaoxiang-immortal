@@ -7,7 +7,7 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
-          "biome": "xiaoxiang_immortal:jade_immortal_peaks",
+          "biome": "xiaoxiang_immortal:kunlun_jade_plains",
           "parameters": {
             "temperature": 0.0,
             "humidity": 0.0,
@@ -19,12 +19,24 @@
           }
         },
         {
+          "biome": "xiaoxiang_immortal:jade_immortal_peaks",
+          "parameters": {
+            "temperature": -0.2,
+            "humidity": 0.3,
+            "continentalness": 0.4,
+            "erosion": -0.4,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
           "biome": "xiaoxiang_immortal:yaochi_lotus_sea",
           "parameters": {
-            "temperature": 0.3,
-            "humidity": 0.5,
-            "continentalness": -0.2,
-            "erosion": 0.2,
+            "temperature": 0.2,
+            "humidity": 0.7,
+            "continentalness": -0.3,
+            "erosion": 0.4,
             "weirdness": 0.0,
             "depth": 0.0,
             "offset": 0.0
@@ -33,11 +45,23 @@
         {
           "biome": "xiaoxiang_immortal:jiuxiao_thunder_peaks",
           "parameters": {
-            "temperature": -0.35,
-            "humidity": -0.35,
-            "continentalness": 0.35,
-            "erosion": -0.3,
-            "weirdness": 0.2,
+            "temperature": -0.7,
+            "humidity": -0.3,
+            "continentalness": 0.2,
+            "erosion": -0.2,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "xiaoxiang_immortal:golden_crow_valley",
+          "parameters": {
+            "temperature": 0.7,
+            "humidity": -0.6,
+            "continentalness": 0.2,
+            "erosion": 0.1,
+            "weirdness": 0.0,
             "depth": 0.0,
             "offset": 0.0
           }

@@ -1,0 +1,38 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "recipe.xiaoxiang_immortal.jiuxiao_immortal_bell",
+  "sort_order": 901,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_8",
+  "difficulty": 3,
+  "max_result_tier": "immortal",
+  "duration_ticks": 1200,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:immortal_jade_block",
+      "count": 6
+    },
+    {
+      "item": "primordial_xiaoxiang_bridge:celestial_stone",
+      "count": 4
+    },
+    {
+      "item": "xiaoxiang_cultivation:xuan_iron",
+      "count": 4
+    },
+    {
+      "item": "xiaoxiang_cultivation:dao_trace",
+      "count": 2
+    }
+  ],
+  "qi_cost_per_item": 600,
+  "outputs": {
+    "low": "xiaoxiang_immortal:jiuxiao_immortal_bell",
+    "mid": "xiaoxiang_immortal:jiuxiao_immortal_bell",
+    "high": "xiaoxiang_immortal:jiuxiao_immortal_bell",
+    "supreme": "xiaoxiang_immortal:jiuxiao_immortal_bell",
+    "immortal": "xiaoxiang_immortal:jiuxiao_immortal_bell"
+  }
+}

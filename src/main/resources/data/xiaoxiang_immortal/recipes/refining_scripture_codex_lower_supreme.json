@@ -1,0 +1,39 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.scripture_codex_lower_supreme",
+  "required_refining_rank": "rank_9",
+  "qi_cost_per_item": 1500,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_cultivation:technique_book_taixuan_extinction",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_hantian_martial_canon",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_natal_sword_art",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_eight_nine_mysterious_art",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_eternal_qi_refining",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:technique_book_beiming_tuntian",
+      "count": 1
+    }
+  ],
+  "outputs": {
+    "low": "xiaoxiang_immortal:scripture_codex_lower_supreme",
+    "mid": "xiaoxiang_immortal:scripture_codex_lower_supreme",
+    "high": "xiaoxiang_immortal:scripture_codex_lower_supreme",
+    "supreme": "xiaoxiang_immortal:scripture_codex_lower_supreme",
+    "immortal": "xiaoxiang_immortal:scripture_codex_lower_supreme"
+  }
+}

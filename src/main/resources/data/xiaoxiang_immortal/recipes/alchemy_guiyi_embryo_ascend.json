@@ -1,0 +1,40 @@
+{
+  "type": "xiaoxiang_cultivation:alchemy",
+  "translation_key": "item.xiaoxiang_immortal.guiyi_embryo_ascend",
+  "sort_order": 202,
+  "failure_recovery": 0.2,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_cultivation:body_integration_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:mahayana_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:ascension_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:tribulation_guiding_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:question_heart_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:heaven_mending_pill",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_pill": 2000,
+  "outputs": {
+    "low": "xiaoxiang_immortal:guiyi_embryo_ascend",
+    "mid": "xiaoxiang_immortal:guiyi_embryo_ascend",
+    "high": "xiaoxiang_immortal:guiyi_embryo_ascend",
+    "supreme": "xiaoxiang_immortal:guiyi_embryo_ascend",
+    "immortal": "xiaoxiang_immortal:guiyi_embryo_ascend"
+  }
+}

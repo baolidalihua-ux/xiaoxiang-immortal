@@ -1,0 +1,34 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "recipe.xiaoxiang_immortal.saint_leggings",
+  "sort_order": 933,
+  "category": "armor",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_9",
+  "difficulty": 4,
+  "max_result_tier": "immortal",
+  "duration_ticks": 2200,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:hongmeng_stone",
+      "count": 7
+    },
+    {
+      "item": "primordial_xiaoxiang_bridge:primordial_stone",
+      "count": 4
+    },
+    {
+      "item": "xiaoxiang_cultivation:dharma_bone",
+      "count": 5
+    }
+  ],
+  "qi_cost_per_item": 1100,
+  "outputs": {
+    "low": "xiaoxiang_immortal:saint_leggings",
+    "mid": "xiaoxiang_immortal:saint_leggings",
+    "high": "xiaoxiang_immortal:saint_leggings",
+    "supreme": "xiaoxiang_immortal:saint_leggings",
+    "immortal": "xiaoxiang_immortal:saint_leggings"
+  }
+}

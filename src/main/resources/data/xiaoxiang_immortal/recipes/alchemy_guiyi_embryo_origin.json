@@ -1,0 +1,36 @@
+{
+  "type": "xiaoxiang_cultivation:alchemy",
+  "translation_key": "item.xiaoxiang_immortal.guiyi_embryo_origin",
+  "sort_order": 203,
+  "failure_recovery": 0.2,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_cultivation:myriad_qi_gathering_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:eternal_qi_gathering_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:origin_ascension_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:origin_renewal_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:marrow_cleansing_pill",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_pill": 2500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:guiyi_embryo_origin",
+    "mid": "xiaoxiang_immortal:guiyi_embryo_origin",
+    "high": "xiaoxiang_immortal:guiyi_embryo_origin",
+    "supreme": "xiaoxiang_immortal:guiyi_embryo_origin",
+    "immortal": "xiaoxiang_immortal:guiyi_embryo_origin"
+  }
+}

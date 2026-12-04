@@ -1,0 +1,40 @@
+{
+  "type": "xiaoxiang_cultivation:alchemy",
+  "translation_key": "item.xiaoxiang_immortal.guiyi_embryo_mortal",
+  "sort_order": 201,
+  "failure_recovery": 0.2,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_cultivation:qi_gathering_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:jiedan_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:nascent_breakthrough_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:nascent_transformation_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:soul_transformation_pill",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_cultivation:void_return_pill",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_pill": 1500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:guiyi_embryo_mortal",
+    "mid": "xiaoxiang_immortal:guiyi_embryo_mortal",
+    "high": "xiaoxiang_immortal:guiyi_embryo_mortal",
+    "supreme": "xiaoxiang_immortal:guiyi_embryo_mortal",
+    "immortal": "xiaoxiang_immortal:guiyi_embryo_mortal"
+  }
+}

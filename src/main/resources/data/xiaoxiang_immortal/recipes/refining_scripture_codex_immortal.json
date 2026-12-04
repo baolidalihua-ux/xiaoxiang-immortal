@@ -1,0 +1,38 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.scripture_codex_immortal",
+  "sort_order": 952,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_9",
+  "difficulty": 4,
+  "max_result_tier": "immortal",
+  "duration_ticks": 2400,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:jiuxiao_sword_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:qionghua_frost_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:tianhuang_flame_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:xuanhuang_body_scripture",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_item": 1500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:scripture_codex_immortal",
+    "mid": "xiaoxiang_immortal:scripture_codex_immortal",
+    "high": "xiaoxiang_immortal:scripture_codex_immortal",
+    "supreme": "xiaoxiang_immortal:scripture_codex_immortal",
+    "immortal": "xiaoxiang_immortal:scripture_codex_immortal"
+  }
+}

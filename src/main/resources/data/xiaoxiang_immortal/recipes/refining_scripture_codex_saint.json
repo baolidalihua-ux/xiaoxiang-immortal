@@ -1,0 +1,38 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "item.xiaoxiang_immortal.scripture_codex_saint",
+  "sort_order": 953,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_9",
+  "difficulty": 4,
+  "max_result_tier": "immortal",
+  "duration_ticks": 2400,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:taichu_star_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:hongmeng_thunder_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:hunyuan_immortal_scripture",
+      "count": 1
+    },
+    {
+      "item": "xiaoxiang_immortal:void_time_scripture",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_item": 1500,
+  "outputs": {
+    "low": "xiaoxiang_immortal:scripture_codex_saint",
+    "mid": "xiaoxiang_immortal:scripture_codex_saint",
+    "high": "xiaoxiang_immortal:scripture_codex_saint",
+    "supreme": "xiaoxiang_immortal:scripture_codex_saint",
+    "immortal": "xiaoxiang_immortal:scripture_codex_saint"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "recipe.xiaoxiang_immortal.taichu_chaos_mirror",
+  "sort_order": 911,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_9",
+  "difficulty": 4,
+  "max_result_tier": "immortal",
+  "duration_ticks": 2200,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:hongmeng_stone",
+      "count": 8
+    },
+    {
+      "item": "primordial_xiaoxiang_bridge:primordial_stone",
+      "count": 6
+    },
+    {
+      "item": "xiaoxiang_cultivation:dao_trace",
+      "count": 4
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    }
+  ],
+  "qi_cost_per_item": 1200,
+  "outputs": {
+    "low": "xiaoxiang_immortal:taichu_chaos_mirror",
+    "mid": "xiaoxiang_immortal:taichu_chaos_mirror",
+    "high": "xiaoxiang_immortal:taichu_chaos_mirror",
+    "supreme": "xiaoxiang_immortal:taichu_chaos_mirror",
+    "immortal": "xiaoxiang_immortal:taichu_chaos_mirror"
+  }
+}

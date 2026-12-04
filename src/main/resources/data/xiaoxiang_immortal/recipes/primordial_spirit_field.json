@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SFS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "primordial_xiaoxiang_bridge:primordial_stone"
+    },
+    "F": {
+      "item": "xiaoxiang_immortal:divine_spirit_field"
+    }
+  },
+  "result": {
+    "item": "xiaoxiang_immortal:primordial_spirit_field",
+    "count": 1
+  }
+}

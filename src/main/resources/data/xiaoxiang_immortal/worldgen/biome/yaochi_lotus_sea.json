@@ -1,6 +1,6 @@
 {
   "temperature": 0.75,
-  "downfall": 0.5,
+  "downfall": 0.8,
   "has_precipitation": false,
   "effects": {
     "sky_color": 7134207,
@@ -13,19 +13,12 @@
       "options": {
         "type": "minecraft:glow"
       },
-      "probability": 0.004
+      "probability": 0.003
     }
   },
   "spawners": {
     "monster": [],
-    "creature": [
-      {
-        "type": "minecraft:allay",
-        "weight": 10,
-        "minCount": 1,
-        "maxCount": 3
-      }
-    ],
+    "creature": [],
     "ambient": [],
     "axolotls": [],
     "underground_water_creature": [],
@@ -69,9 +62,9 @@
       "minecraft:spring_water"
     ],
     [
-      "minecraft:trees_birch_and_oak",
-      "minecraft:flower_meadow",
+      "minecraft:trees_swamp",
       "minecraft:patch_waterlily",
+      "minecraft:flower_swamp",
       "minecraft:patch_grass_plain"
     ],
     []

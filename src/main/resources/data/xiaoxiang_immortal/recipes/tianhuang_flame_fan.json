@@ -1,0 +1,38 @@
+{
+  "type": "xiaoxiang_cultivation:refining",
+  "translation_key": "recipe.xiaoxiang_immortal.tianhuang_flame_fan",
+  "sort_order": 903,
+  "category": "weapon",
+  "fixed_result_tier": "immortal",
+  "required_refining_rank": "rank_8",
+  "difficulty": 3,
+  "max_result_tier": "immortal",
+  "duration_ticks": 1400,
+  "preserve_input_nbt": false,
+  "ingredients": [
+    {
+      "item": "xiaoxiang_immortal:immortal_jade_block",
+      "count": 6
+    },
+    {
+      "item": "primordial_xiaoxiang_bridge:celestial_stone",
+      "count": 6
+    },
+    {
+      "item": "xiaoxiang_cultivation:flame_pepper",
+      "count": 4
+    },
+    {
+      "item": "xiaoxiang_cultivation:dharma_bone",
+      "count": 2
+    }
+  ],
+  "qi_cost_per_item": 700,
+  "outputs": {
+    "low": "xiaoxiang_immortal:tianhuang_flame_fan",
+    "mid": "xiaoxiang_immortal:tianhuang_flame_fan",
+    "high": "xiaoxiang_immortal:tianhuang_flame_fan",
+    "supreme": "xiaoxiang_immortal:tianhuang_flame_fan",
+    "immortal": "xiaoxiang_immortal:tianhuang_flame_fan"
+  }
+}
