@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "xiaoxiang_immortal:item/test_ascend_one_token"
+  }
+}

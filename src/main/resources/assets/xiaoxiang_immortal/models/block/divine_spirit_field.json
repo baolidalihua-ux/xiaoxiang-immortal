@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "xiaoxiang_immortal:block/divine_spirit_field_side",
+    "top": "xiaoxiang_immortal:block/divine_spirit_field_top"
+  }
+}
