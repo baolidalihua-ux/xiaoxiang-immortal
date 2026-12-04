@@ -11,8 +11,8 @@ import java.util.Deque;
 import java.util.List;
 
 /**
- * Tick-paced asynchronous block placement queue for majestic mountain sect complexes.
- * Places up to 1200 blocks per tick without freezing the server thread.
+ * v8.0.0 High-throughput tick-paced asynchronous block placement queue with cached chunk preloading
+ * so 17x17-chunk (~272x272) monumental sects build completely without chunk-edge clipping or TPS spikes.
  */
 public class AsyncStructureQueue {
     public record BlockOp(BlockPos pos, BlockState state) {}
@@ -21,6 +21,8 @@ public class AsyncStructureQueue {
         final ServerLevel level;
         final Deque<BlockOp> ops;
         final Runnable onComplete;
+        int lastChunkX = Integer.MIN_VALUE;
+        int lastChunkZ = Integer.MIN_VALUE;
 
         public BuildTask(ServerLevel level, List<BlockOp> operations, Runnable onComplete) {
             this.level = level;
@@ -30,7 +32,7 @@ public class AsyncStructureQueue {
     }
 
     private static final Deque<BuildTask> TASKS = new ArrayDeque<>();
-    private static final int BLOCKS_PER_TICK = 1200;
+    private static final int BLOCKS_PER_TICK = 3200;
 
     public static void enqueue(ServerLevel level, List<BlockOp> ops, Runnable onComplete) {
         TASKS.addLast(new BuildTask(level, ops, onComplete));
@@ -45,6 +47,13 @@ public class AsyncStructureQueue {
             BuildTask task = TASKS.peekFirst();
             while (budget > 0 && !task.ops.isEmpty()) {
                 BlockOp op = task.ops.pollFirst();
+                int cx = op.pos().getX() >> 4;
+                int cz = op.pos().getZ() >> 4;
+                if (cx != task.lastChunkX || cz != task.lastChunkZ) {
+                    task.level.getChunk(cx, cz);
+                    task.lastChunkX = cx;
+                    task.lastChunkZ = cz;
+                }
                 task.level.setBlock(op.pos(), op.state(), 2);
                 budget--;
             }

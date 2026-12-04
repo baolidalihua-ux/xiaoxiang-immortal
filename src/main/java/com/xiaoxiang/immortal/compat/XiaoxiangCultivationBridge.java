@@ -13,11 +13,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Exact-signature reflection bridge to com.xiaoxiang.cultivation 0.3.377+:
- * - Uses exact long/int signatures (restoreQi(long), grantCultivationFood(long),
- *   setCultivationProgress(long), setEssenceLifespanBonus(int), grantPermanentFreeAttributes(int))
- * - Sends SyncCultivationDataPacket via ModNetwork so client HUD & panel update immediately!
- * - Integrates learnTechnique(String) / equipTechnique(String) / learnSpell(Spell) / autoPlaceOnSpellWheel(Spell).
+ * Exact-signature reflection bridge to com.xiaoxiang.cultivation 0.3.377+.
  */
 public class XiaoxiangCultivationBridge {
     private static final Set<String> IMMORTAL_DAO_REALMS = Set.of(
@@ -37,7 +33,6 @@ public class XiaoxiangCultivationBridge {
     private static Class<?> realmClass;
     private static Class<?> subStageClass;
     private static Class<?> techniqueClass;
-    private static Class<?> spellClass;
 
     private static Method capGetMethod;
     private static Method getRealmMethod;
@@ -52,10 +47,13 @@ public class XiaoxiangCultivationBridge {
     private static Method getLifespanBonusMethod;
     private static Method setLifespanBonusIntMethod;
     private static Method grantFreeAttrsIntMethod;
-    private static Method learnTechniqueMethod;
-    private static Method equipTechniqueMethod;
-    private static Method learnSpellMethod;
-    private static Method autoPlaceWheelMethod;
+    private static Method addAllZhenyuanIntMethod;
+    private static Method getEffectiveSpellPowerMethod;
+    private static Method getQiLayerMethod;
+    private static Method setQiLayerMethod;
+    private static Method isAutoSedimentationMethod;
+    private static Method getMoralityMethod;
+    private static Method addMoralityMethod;
     private static Method realmDisplayNameMethod;
 
     private static Constructor<?> syncPacketCtor;
@@ -70,7 +68,6 @@ public class XiaoxiangCultivationBridge {
             realmClass = Class.forName("com.xiaoxiang.cultivation.cultivation.realm.Realm");
             subStageClass = Class.forName("com.xiaoxiang.cultivation.cultivation.realm.SubStage");
             techniqueClass = Class.forName("com.xiaoxiang.cultivation.cultivation.technique.Technique");
-            spellClass = Class.forName("com.xiaoxiang.cultivation.cultivation.spell.Spell");
 
             capGetMethod = capClass.getMethod("get", Player.class);
             getRealmMethod = dataClass.getMethod("getRealm");
@@ -85,14 +82,16 @@ public class XiaoxiangCultivationBridge {
             getLifespanBonusMethod = findMethod(dataClass, "getEssenceLifespanBonus");
             setLifespanBonusIntMethod = findMethod(dataClass, "setEssenceLifespanBonus", int.class);
             grantFreeAttrsIntMethod = findMethod(dataClass, "grantPermanentFreeAttributes", int.class);
-            learnTechniqueMethod = findMethod(dataClass, "learnTechnique", String.class);
-            equipTechniqueMethod = findMethod(dataClass, "equipTechnique", String.class);
-            learnSpellMethod = findMethod(dataClass, "learnSpell", spellClass);
-            autoPlaceWheelMethod = findMethod(dataClass, "autoPlaceOnSpellWheel", spellClass);
+            addAllZhenyuanIntMethod = findMethod(dataClass, "addAllZhenyuanAttributes", int.class);
+            getEffectiveSpellPowerMethod = findMethod(dataClass, "getEffectiveAttrSpellPower");
+            getQiLayerMethod = findMethod(dataClass, "getQiLayer");
+            setQiLayerMethod = findMethod(dataClass, "setQiLayer", long.class);
+            isAutoSedimentationMethod = findMethod(dataClass, "isAutoSedimentation");
+            getMoralityMethod = findMethod(dataClass, "getMorality");
+            addMoralityMethod = findMethod(dataClass, "addMorality", int.class);
             realmDisplayNameMethod = findMethod(realmClass, "getDisplayName");
             if (realmDisplayNameMethod == null) realmDisplayNameMethod = findMethod(realmClass, "displayName");
 
-            // Locate SyncCultivationDataPacket & ModNetwork SimpleChannel for instant client HUD refresh
             try {
                 Class<?> syncCls = Class.forName("com.xiaoxiang.cultivation.network.SyncCultivationDataPacket");
                 syncPacketCtor = syncCls.getConstructor(dataClass);
@@ -161,6 +160,16 @@ public class XiaoxiangCultivationBridge {
         } catch (Throwable ignored) { return "MORTAL"; }
     }
 
+    public static int getRealmOrdinal(Player player) {
+        Object data = getCultivationData(player);
+        if (data == null || getRealmMethod == null) return 0;
+        try {
+            Object realm = getRealmMethod.invoke(data);
+            if (realm instanceof Enum<?> e) return e.ordinal();
+        } catch (Throwable ignored) {}
+        return 0;
+    }
+
     public static String getRealmDisplayName(Player player) {
         Object data = getCultivationData(player);
         if (data == null || getRealmMethod == null) return "未知";
@@ -173,6 +182,22 @@ public class XiaoxiangCultivationBridge {
             }
             return realm.toString();
         } catch (Throwable ignored) { return "未知"; }
+    }
+
+    public static int getEffectiveSpellPower(Player player) {
+        Object data = getCultivationData(player);
+        if (data == null || getEffectiveSpellPowerMethod == null) return 0;
+        try { return ((Number) getEffectiveSpellPowerMethod.invoke(data)).intValue(); } catch (Throwable ignored) { return 0; }
+    }
+
+    /**
+     * Computes dynamic weapon/art power multiplier driven directly by Realm + SpellPower!
+     */
+    public static double getSpellPowerMultiplier(Player player) {
+        if (!isAvailable() || player == null) return 1.0;
+        int ord = Math.max(0, getRealmOrdinal(player));
+        int sp = Math.max(0, getEffectiveSpellPower(player));
+        return (1.0 + ord * 0.22) * (1.0 + sp * 0.015) * com.xiaoxiang.immortal.origin.RealmOriginData.getOriginSpellMultiplier(player);
     }
 
     public static boolean isSaintEra(Player player) { return SAINT_ERA_REALMS.contains(getRealmEnumName(player)); }
@@ -211,24 +236,29 @@ public class XiaoxiangCultivationBridge {
     }
 
     /**
-     * Grants real Qi, Cultivation Progress (percentage of current realm cap + flat floor),
-     * Lifespan years, and permanent free Zhenyuan attributes, then syncs to client HUD!
+     * Grants truly Immortal/Saint-worthy Pill effects:
+     * Full MaxQi refill (with huge floor), massive % realm cultivation jump,
+     * lifespan extension, permanent all-5-stat Zhenyuan boost, and free Zhenyuan points!
      */
-    public static long[] grantPillEffects(Player player, long qiGain, double progressPercent, long minProgress, int lifespanYears, int freeAttrs) {
+    public static long[] grantPillEffects(Player player, long minQiGain, double progressPercent, long minProgress,
+                                          int lifespanYears, int allStatsBonus, int freeAttrs) {
         Object data = getCultivationData(player);
         if (data == null) return new long[]{0, 0};
+        long actualQi = minQiGain;
         long actualProgress = minProgress;
         try {
+            long maxQi = getMaxQi(player);
+            actualQi = Math.max(minQiGain, maxQi);
             long maxCult = getMaxCultivation(player);
             if (maxCult > 0 && progressPercent > 0) {
                 actualProgress = Math.max(minProgress, Math.round(maxCult * progressPercent));
             }
-            if (qiGain > 0) {
+
+            if (actualQi > 0) {
                 if (restoreQiLongMethod != null) {
-                    restoreQiLongMethod.invoke(data, qiGain);
+                    restoreQiLongMethod.invoke(data, actualQi);
                 } else if (setCurrentQiLongMethod != null) {
-                    long next = Math.min(Math.max(getMaxQi(player), getCurrentQi(player) + qiGain), getCurrentQi(player) + qiGain);
-                    setCurrentQiLongMethod.invoke(data, next);
+                    setCurrentQiLongMethod.invoke(data, Math.max(maxQi, getCurrentQi(player) + actualQi));
                 }
             }
             if (actualProgress > 0) {
@@ -242,80 +272,209 @@ public class XiaoxiangCultivationBridge {
                 int curL = ((Number) getLifespanBonusMethod.invoke(data)).intValue();
                 setLifespanBonusIntMethod.invoke(data, curL + lifespanYears);
             }
+            if (allStatsBonus > 0 && addAllZhenyuanIntMethod != null) {
+                addAllZhenyuanIntMethod.invoke(data, allStatsBonus);
+            }
             if (freeAttrs > 0 && grantFreeAttrsIntMethod != null) {
                 grantFreeAttrsIntMethod.invoke(data, freeAttrs);
             }
             syncToClient(player);
         } catch (Throwable ignored) {}
-        return new long[]{qiGain, actualProgress};
+        return new long[]{actualQi, actualProgress};
     }
 
     public static void addQiAndProgress(Player player, double qiBonus, double progressBonus) {
-        grantPillEffects(player, Math.round(qiBonus), 0.0, Math.round(progressBonus), 0, 0);
+        Object data = getCultivationData(player);
+        if (data == null) return;
+        try {
+            long q = Math.round(qiBonus);
+            long p = Math.round(progressBonus);
+            if (q > 0 && restoreQiLongMethod != null) restoreQiLongMethod.invoke(data, q);
+            if (p > 0 && grantCultivationFoodMethod != null) grantCultivationFoodMethod.invoke(data, p);
+            syncToClient(player);
+        } catch (Throwable ignored) {}
+    }
+
+    public static boolean hasReachedRealm(Player player, String minRealmEnumName) {
+        init();
+        if (!available || player == null || minRealmEnumName == null || minRealmEnumName.isEmpty()) return true;
+        try {
+            Object req = resolveRealmEnum(minRealmEnumName);
+            if (!(req instanceof Enum<?> reqEnum)) return true;
+            Optional<Object> dataOpt = getData(player);
+            if (dataOpt.isEmpty()) return false;
+            Object cur = getRealmMethod.invoke(dataOpt.get());
+            if (!(cur instanceof Enum<?> curEnum)) return false;
+            return curEnum.ordinal() >= reqEnum.ordinal();
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
+    public static String getPlayerRealmDisplayName(Player player) {
+        init();
+        if (!available || player == null) return "未知境界";
+        try {
+            Optional<Object> dataOpt = getData(player);
+            if (dataOpt.isEmpty()) return "凡人";
+            Object cur = getRealmMethod.invoke(dataOpt.get());
+            if (cur == null) return "凡人";
+            if (realmDisplayNameMethod != null) {
+                Object dn = realmDisplayNameMethod.invoke(cur);
+                if (dn != null && !dn.toString().isBlank()) return dn.toString();
+            }
+            return cur.toString();
+        } catch (Throwable ignored) {
+            return "未知境界";
+        }
+    }
+
+    public static long getQiLayer(Player player) {
+        init();
+        if (!available || player == null || getQiLayerMethod == null) return 0L;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return 0L;
+            Object v = getQiLayerMethod.invoke(d.get());
+            return (v instanceof Number n) ? Math.max(0L, n.longValue()) : 0L;
+        } catch (Throwable ignored) { return 0L; }
+    }
+
+    public static boolean isAutoSedimentation(Player player) {
+        init();
+        if (!available || player == null || isAutoSedimentationMethod == null) return false;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return false;
+            Object v = isAutoSedimentationMethod.invoke(d.get());
+            return v instanceof Boolean b && b;
+        } catch (Throwable ignored) { return false; }
+    }
+
+    public static long addSedimentationBonus(Player player, long extraLayers, int bonusAllZhenyuan, int bonusFreeZhenyuan) {
+        init();
+        if (!available || player == null) return 0L;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return 0L;
+            Object data = d.get();
+            long cur = getQiLayer(player);
+            long next = cur + Math.max(0L, extraLayers);
+            if (extraLayers > 0L && setQiLayerMethod != null) {
+                setQiLayerMethod.invoke(data, next);
+            }
+            if (bonusAllZhenyuan > 0 && addAllZhenyuanIntMethod != null) {
+                addAllZhenyuanIntMethod.invoke(data, bonusAllZhenyuan);
+            }
+            if (bonusFreeZhenyuan > 0 && grantFreeAttrsIntMethod != null) {
+                grantFreeAttrsIntMethod.invoke(data, bonusFreeZhenyuan);
+            }
+            syncToClient(player, data);
+            return next;
+        } catch (Throwable ignored) { return getQiLayer(player); }
+    }
+
+    public static int getMorality(Player player) {
+        init();
+        if (!available || player == null || getMoralityMethod == null) return 0;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return 0;
+            Object v = getMoralityMethod.invoke(d.get());
+            return (v instanceof Number n) ? n.intValue() : 0;
+        } catch (Throwable ignored) { return 0; }
+    }
+
+    public static void addMorality(Player player, int delta) {
+        init();
+        if (!available || player == null || addMoralityMethod == null || delta == 0) return;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return;
+            addMoralityMethod.invoke(d.get(), delta);
+            syncToClient(player, d.get());
+        } catch (Throwable ignored) {}
+    }
+
+    public static void setCultivationProgressExact(Player player, long val) {
+        init();
+        if (!available || player == null || setProgressLongMethod == null) return;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return;
+            setProgressLongMethod.invoke(d.get(), val);
+            syncToClient(player, d.get());
+        } catch (Throwable ignored) {}
+    }
+
+    public static void setQiLayerExact(Player player, long val) {
+        init();
+        if (!available || player == null || setQiLayerMethod == null) return;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return;
+            setQiLayerMethod.invoke(d.get(), Math.max(0L, val));
+            syncToClient(player, d.get());
+        } catch (Throwable ignored) {}
     }
 
     /**
-     * Loads genuine Xiaoxiang high-tier Technique & Spells into the player's Cultivation Panel & Spell Wheel!
+     * Seals/clears all native Xiaoxiang Cultivation spells & spell wheel slots
+     * so a player in Supreme Realm「一」possesses ONLY the sole spell「归一」.
      */
-    public static String grantNativeTechniqueAndSpells(Player player, String artId) {
-        Object data = getCultivationData(player);
-        if (data == null || techniqueClass == null || spellClass == null) return "";
-        String grantedNames = "";
+    public static void clearAllNativeSpells(Player player) {
+        init();
+        if (!available || player == null) return;
         try {
-            // 1. Pick matching high-tier native Technique from Technique enum constants
-            Object[] techs = techniqueClass.getEnumConstants();
-            String[] preferredTechs = switch (artId) {
-                case "taichu_star" -> new String[]{"sky_devouring", "taixuan_extinction", "qingyuan_sword_art"};
-                case "hongmeng_thunder" -> new String[]{"five_thunder_edict", "sky_devouring", "taixuan_extinction"};
-                default -> new String[]{"five_element_chaos_art", "sky_devouring", "taixuan_extinction"};
-            };
-            Object chosenTech = null;
-            Method techIdMethod = findMethod(techniqueClass, "id");
-            if (techIdMethod == null) techIdMethod = findMethod(techniqueClass, "getId");
-            if (techs != null) {
-                outer:
-                for (String key : preferredTechs) {
-                    for (Object t : techs) {
-                        String idStr = techIdMethod != null ? String.valueOf(techIdMethod.invoke(t)) : t.toString();
-                        if (idStr.equalsIgnoreCase(key) || t.toString().equalsIgnoreCase(key)) {
-                            chosenTech = t;
-                            break outer;
-                        }
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return;
+            Object data = d.get();
+            boolean changed = false;
+
+            // Check learned spells first so periodic enforcement does not spam sync packets
+            try {
+                Method getLearned = data.getClass().getMethod("getLearnedSpells");
+                Object learnedObj = getLearned.invoke(data);
+                if (learnedObj instanceof java.util.Collection<?> col && !col.isEmpty()) {
+                    Class<?> spellClass = Class.forName("com.xiaoxiang.cultivation.cultivation.spell.Spell");
+                    Object[] allSpells = (Object[]) spellClass.getMethod("values").invoke(null);
+                    Method removeLearned = data.getClass().getMethod("removeLearnedSpell", spellClass);
+                    for (Object spObj : allSpells) {
+                        removeLearned.invoke(data, spObj);
+                    }
+                    changed = true;
+                }
+            } catch (Throwable ignored) {}
+
+            // Clear custom spells if any
+            try {
+                Method getCustom = data.getClass().getMethod("getCustomSpells");
+                Object customObj = getCustom.invoke(data);
+                if (customObj instanceof java.util.Collection<?> col && !col.isEmpty()) {
+                    Method forgetCustom = data.getClass().getMethod("forgetCustomSpell", String.class);
+                    for (Object def : new java.util.ArrayList<>(col)) {
+                        try {
+                            Object id = null;
+                            try { id = def.getClass().getMethod("id").invoke(def); }
+                            catch (NoSuchMethodException e) { id = def.getClass().getMethod("getId").invoke(def); }
+                            if (id != null) {
+                                forgetCustom.invoke(data, id.toString());
+                                changed = true;
+                            }
+                        } catch (Throwable ignored) {}
                     }
                 }
-                if (chosenTech == null && techs.length > 0) chosenTech = techs[techs.length - 1];
-            }
-            if (chosenTech != null && learnTechniqueMethod != null) {
-                String tid = techIdMethod != null ? String.valueOf(techIdMethod.invoke(chosenTech)) : chosenTech.toString().toLowerCase();
-                learnTechniqueMethod.invoke(data, tid);
-                if (equipTechniqueMethod != null) equipTechniqueMethod.invoke(data, tid);
-                grantedNames += "功法[" + tid + "]";
-            }
+            } catch (Throwable ignored) {}
 
-            // 2. Teach matching native high-tier Spells & auto-place on Spell Wheel
-            Object[] spells = spellClass.getEnumConstants();
-            String[] preferredSpells = switch (artId) {
-                case "taichu_star" -> new String[]{"sword_aura", "natal_sword_myriad", "realm_pressure"};
-                case "hongmeng_thunder" -> new String[]{"palm_thunder", "realm_pressure", "clear_mind_incantation"};
-                default -> new String[]{"clear_mind_incantation", "qi_mending", "realm_pressure"};
-            };
-            if (spells != null && learnSpellMethod != null) {
-                int added = 0;
-                for (String spKey : preferredSpells) {
-                    for (Object sp : spells) {
-                        if (sp.toString().equalsIgnoreCase(spKey) || sp.toString().toLowerCase().contains(spKey)) {
-                            learnSpellMethod.invoke(data, sp);
-                            if (autoPlaceWheelMethod != null) autoPlaceWheelMethod.invoke(data, sp);
-                            added++;
-                            break;
-                        }
-                    }
-                }
-                if (added > 0) grantedNames += " + " + added + "门仙品法术(已入轮盘)";
+            // Clear spell wheel pages
+            if (changed) {
+                try {
+                    Method clearWheel = data.getClass().getDeclaredMethod("clearSpellWheelPages");
+                    clearWheel.setAccessible(true);
+                    clearWheel.invoke(data);
+                } catch (Throwable ignored) {}
+                syncToClient(player, data);
             }
-
-            syncToClient(player);
         } catch (Throwable ignored) {}
-        return grantedNames;
     }
 }

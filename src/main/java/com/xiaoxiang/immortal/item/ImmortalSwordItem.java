@@ -1,7 +1,6 @@
 package com.xiaoxiang.immortal.item;
 
 import com.xiaoxiang.immortal.compat.XiaoxiangCultivationBridge;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -26,9 +25,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Realm-Tier Innate Treasure Swords (仙品后天灵宝 / 极品先天灵宝):
- * - Tags itself with Xiaoxiang cultivation grade metadata
- * - Scales active Dao sword arts with player's native realm & restores Qi on strike
+ * Realm-Tier Innate Treasure Swords whose special effects dynamically scale with
+ * the player's Xiaoxiang Realm & Effective Spell Power attribute!
  */
 public class ImmortalSwordItem extends SwordItem {
     private final boolean saintTier;
@@ -52,7 +50,8 @@ public class ImmortalSwordItem extends SwordItem {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (!attacker.level().isClientSide && attacker instanceof Player player && XiaoxiangCultivationBridge.isAvailable()) {
-            XiaoxiangCultivationBridge.addQiAndProgress(player, saintTier ? 120.0 : 35.0, saintTier ? 10.0 : 3.0);
+            double mult = XiaoxiangCultivationBridge.getSpellPowerMultiplier(player);
+            XiaoxiangCultivationBridge.addQiAndProgress(player, (saintTier ? 300.0 : 80.0) * mult, (saintTier ? 40.0 : 10.0) * mult);
         }
         return super.hurtEnemy(stack, target, attacker);
     }
@@ -63,10 +62,10 @@ public class ImmortalSwordItem extends SwordItem {
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
             if (saintTier) {
                 castHongmengPunishment(serverLevel, player);
-                player.getCooldowns().addCooldown(this, 80);
+                player.getCooldowns().addCooldown(this, 70);
             } else {
                 castTaixuSwordBeam(serverLevel, player);
-                player.getCooldowns().addCooldown(this, 50);
+                player.getCooldowns().addCooldown(this, 45);
             }
             stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         }
@@ -74,37 +73,57 @@ public class ImmortalSwordItem extends SwordItem {
     }
 
     private void castTaixuSwordBeam(ServerLevel level, Player player) {
+        double mult = XiaoxiangCultivationBridge.getSpellPowerMultiplier(player);
+        int range = XiaoxiangCultivationBridge.isSaintEra(player) ? 34 : (XiaoxiangCultivationBridge.isImmortalDaoOrAbove(player) ? 26 : 16);
+        float dmg = (float) (32.0 * mult);
         Vec3 start = player.getEyePosition();
         Vec3 look = player.getLookAngle().normalize();
-        float dmg = XiaoxiangCultivationBridge.isImmortalDaoOrAbove(player) ? 68.0F : 36.0F;
-        for (int step = 1; step <= 20; step++) {
+
+        for (int step = 1; step <= range; step++) {
             Vec3 pos = start.add(look.scale(step));
-            level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 4, 0.25, 0.25, 0.25, 0.02);
-            AABB box = new AABB(pos.x - 1.5, pos.y - 1.5, pos.z - 1.5, pos.x + 1.5, pos.y + 1.5, pos.z + 1.5);
+            level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 5, 0.3, 0.3, 0.3, 0.02);
+            if (XiaoxiangCultivationBridge.isImmortalDaoOrAbove(player) && step % 3 == 0) {
+                level.sendParticles(ParticleTypes.GLOW, pos.x, pos.y, pos.z, 4, 0.6, 0.6, 0.6, 0.03);
+            }
+            AABB box = new AABB(pos.x - 1.8, pos.y - 1.8, pos.z - 1.8, pos.x + 1.8, pos.y + 1.8, pos.z + 1.8);
             for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != player && e.isAlive())) {
-                target.hurt(level.damageSources().playerAttack(player), dmg);
+                target.hurt(level.damageSources().magic(), dmg);
             }
         }
         level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, 1.35F);
     }
 
     private void castHongmengPunishment(ServerLevel level, Player player) {
+        double mult = XiaoxiangCultivationBridge.getSpellPowerMultiplier(player);
+        int bolts = XiaoxiangCultivationBridge.isSaintEra(player) ? 5 : (XiaoxiangCultivationBridge.isImmortalDaoOrAbove(player) ? 3 : 1);
+        double radius = XiaoxiangCultivationBridge.isSaintEra(player) ? 9.5 : (XiaoxiangCultivationBridge.isImmortalDaoOrAbove(player) ? 6.5 : 4.0);
+        float dmg = (float) (65.0 * mult);
+
         Vec3 start = player.getEyePosition();
         Vec3 look = player.getLookAngle().normalize();
         Vec3 impact = start.add(look.scale(18.0));
-        for (int step = 2; step <= 26; step++) {
+        for (int step = 2; step <= 28; step++) {
             Vec3 pos = start.add(look.scale(step));
             level.sendParticles(ParticleTypes.WITCH, pos.x, pos.y, pos.z, 3, 0.2, 0.2, 0.2, 0.01);
-            AABB probe = new AABB(pos.x - 1.5, pos.y - 1.5, pos.z - 1.5, pos.x + 1.5, pos.y + 1.5, pos.z + 1.5);
+            AABB probe = new AABB(pos.x - 1.6, pos.y - 1.6, pos.z - 1.6, pos.x + 1.6, pos.y + 1.6, pos.z + 1.6);
             List<LivingEntity> hits = level.getEntitiesOfClass(LivingEntity.class, probe, e -> e != player && e.isAlive());
             if (!hits.isEmpty()) { impact = hits.get(0).position(); break; }
         }
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-        if (bolt != null) { bolt.moveTo(impact.x, impact.y, impact.z); bolt.setVisualOnly(true); level.addFreshEntity(bolt); }
-        level.sendParticles(ParticleTypes.DRAGON_BREATH, impact.x, impact.y + 1.0, impact.z, 45, 2.5, 1.5, 2.5, 0.08);
-        level.sendParticles(ParticleTypes.END_ROD, impact.x, impact.y + 1.0, impact.z, 25, 2.0, 2.0, 2.0, 0.1);
-        float dmg = XiaoxiangCultivationBridge.isSaintEra(player) ? 185.0F : 95.0F;
-        AABB blastBox = new AABB(impact.x - 6.0, impact.y - 3.0, impact.z - 6.0, impact.x + 6.0, impact.y + 5.0, impact.z + 6.0);
+
+        for (int i = 0; i < bolts; i++) {
+            double ang = (Math.PI * 2.0 / bolts) * i;
+            double off = (i == 0) ? 0.0 : 3.2;
+            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+            if (bolt != null) {
+                bolt.moveTo(impact.x + Math.cos(ang) * off, impact.y, impact.z + Math.sin(ang) * off);
+                bolt.setVisualOnly(true);
+                level.addFreshEntity(bolt);
+            }
+        }
+        level.sendParticles(ParticleTypes.DRAGON_BREATH, impact.x, impact.y + 1.0, impact.z, 60, radius * 0.4, 1.5, radius * 0.4, 0.08);
+        level.sendParticles(ParticleTypes.END_ROD, impact.x, impact.y + 1.0, impact.z, 35, radius * 0.35, 2.0, radius * 0.35, 0.1);
+
+        AABB blastBox = new AABB(impact.x - radius, impact.y - 4.0, impact.z - radius, impact.x + radius, impact.y + 6.0, impact.z + radius);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, blastBox, e -> e != player && e.isAlive())) {
             target.hurt(level.damageSources().magic(), dmg);
         }
@@ -115,10 +134,10 @@ public class ImmortalSwordItem extends SwordItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         if (saintTier) {
             tooltip.add(Component.literal("§d品阶：【极品先天灵宝 · 圣世法宝】"));
-            tooltip.add(Component.literal("§e近战命中回灵+120/修为+10；右键【鸿蒙天罚】圣境造成185范围天雷伤"));
+            tooltip.add(Component.literal("§e伤害与天雷道数(1/3/5道)随【角色境界 + 法术威力】动态暴涨！"));
         } else {
             tooltip.add(Component.literal("§b品阶：【极品后天灵宝 · 仙品法宝】"));
-            tooltip.add(Component.literal("§e近战命中回灵+35/修为+3；右键【太虚剑气】仙道造成68穿透剑气伤"));
+            tooltip.add(Component.literal("§e剑气射程(16/26/34格)与伤害随【角色境界 + 法术威力】动态暴涨！"));
         }
     }
 }

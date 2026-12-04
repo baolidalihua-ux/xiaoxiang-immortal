@@ -1,6 +1,7 @@
 package com.xiaoxiang.immortal.registry;
 
 import com.xiaoxiang.immortal.XiaoxiangImmortalMod;
+import com.xiaoxiang.immortal.block.HighTierSpiritFieldBlock;
 import com.xiaoxiang.immortal.block.SpiritualCropBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -58,6 +59,30 @@ public class ModBlocks {
             () -> new SpiritualCropBlock(
                     BlockBehaviour.Properties.copy(Blocks.WHEAT).lightLevel(s -> 10),
                     ModItems.HONGMENG_HERB_SEEDS
+            )
+    );
+
+    public static final RegistryObject<Block> CELESTIAL_SPIRIT_FIELD = BLOCKS.register(
+            "celestial_spirit_field",
+            () -> new HighTierSpiritFieldBlock(
+                    BlockBehaviour.Properties.copy(Blocks.FARMLAND).strength(1.8F, 6.0F).lightLevel(s -> 8),
+                    8, 3.0, 0.15F, "天品灵田"
+            )
+    );
+
+    public static final RegistryObject<Block> DIVINE_SPIRIT_FIELD = BLOCKS.register(
+            "divine_spirit_field",
+            () -> new HighTierSpiritFieldBlock(
+                    BlockBehaviour.Properties.copy(Blocks.FARMLAND).strength(2.4F, 12.0F).lightLevel(s -> 11),
+                    16, 5.0, 0.35F, "神品灵田"
+            )
+    );
+
+    public static final RegistryObject<Block> PRIMORDIAL_SPIRIT_FIELD = BLOCKS.register(
+            "primordial_spirit_field",
+            () -> new HighTierSpiritFieldBlock(
+                    BlockBehaviour.Properties.copy(Blocks.FARMLAND).strength(3.2F, 24.0F).lightLevel(s -> 14),
+                    32, 8.0, 0.70F, "太初混沌灵田"
             )
     );
 }
