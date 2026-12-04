@@ -5,6 +5,7 @@ import com.xiaoxiang.immortal.compat.XiaoxiangCultivationBridge;
 import com.xiaoxiang.immortal.event.ImmortalLootEvents;
 import com.xiaoxiang.immortal.event.SaintScriptureEvents;
 import com.xiaoxiang.immortal.event.TianjiEncounterManager;
+import com.xiaoxiang.immortal.origin.RealmOriginData;
 import com.xiaoxiang.immortal.origin.SupremeOneBreakthrough;
 import com.xiaoxiang.immortal.item.RealmTokenItem;
 import com.xiaoxiang.immortal.world.RealmStructureBuilder;
@@ -47,6 +48,29 @@ public class ImmortalCommands {
                         }))
                         .then(Commands.literal("encounter").requires(s -> s.hasPermission(2)).executes(ctx -> {
                             TianjiEncounterManager.spawnCausalEncounterNear(ctx.getSource().getPlayerOrException());
+                            return 1;
+                        })))
+                .then(Commands.literal("origin")
+                        .executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            String phName = RealmOriginData.getPhysiqueDisplay(RealmOriginData.getPhysique(p));
+                            String rtName = RealmOriginData.getRootDisplay(RealmOriginData.getSpiritRoot(p));
+                            ctx.getSource().sendSuccess(() -> Component.literal(
+                                    "§6[仙圣本源] 当前体质: §d" + phName
+                                            + " §7| 当前灵根: §b" + rtName
+                                            + " §7（输入 /immortal origin next 可直接轮换切换）"
+                            ), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("next").executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            int nextP = (RealmOriginData.getPhysiqueIndex(p) + 1) % RealmOriginData.PHYSIQUES.length;
+                            int nextR = (RealmOriginData.getRootIndex(p) + 1) % RealmOriginData.ROOTS.length;
+                            RealmOriginData.setOrigin(p, RealmOriginData.PHYSIQUES[nextP].id(), RealmOriginData.ROOTS[nextR].id());
+                            ctx.getSource().sendSuccess(() -> Component.literal(
+                                    "§6[仙圣本源] 已切换体质为 §d" + RealmOriginData.PHYSIQUES[nextP].name()
+                                            + " §6，灵根为 §b" + RealmOriginData.ROOTS[nextR].name()
+                            ), false);
                             return 1;
                         })))
                 .then(Commands.literal("one")

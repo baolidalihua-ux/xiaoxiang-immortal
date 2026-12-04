@@ -1,5 +1,6 @@
 package com.xiaoxiang.immortal.compat;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.util.LazyOptional;
@@ -358,6 +359,7 @@ public class XiaoxiangCultivationBridge {
             if (cur == null) return "凡人";
             if (realmDisplayNameMethod != null) {
                 Object dn = realmDisplayNameMethod.invoke(cur);
+                if (dn instanceof Component comp) return comp.getString();
                 if (dn != null && !dn.toString().isBlank()) return dn.toString();
             }
             return cur.toString();
@@ -513,5 +515,64 @@ public class XiaoxiangCultivationBridge {
                 syncToClient(player, data);
             }
         } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Directly learns a native Xiaoxiang Cultivation Spell by enum/id name and places it onto
+     * the player's native Spell Wheel (optionally forcing Slot 0 for Supreme Realm「一」).
+     */
+    public static boolean learnAndEquipNativeSpell(Player player, String spellIdOrName, boolean forceSlotZero) {
+        init();
+        if (!available || player == null || spellIdOrName == null || spellIdOrName.isBlank()) return false;
+        try {
+            Optional<Object> d = getData(player);
+            if (d.isEmpty()) return false;
+            Object data = d.get();
+            Class<?> spellClass = Class.forName("com.xiaoxiang.cultivation.cultivation.spell.Spell");
+            Object[] allSpells = (Object[]) spellClass.getMethod("values").invoke(null);
+            Object matched = null;
+            for (Object spObj : allSpells) {
+                if (spObj.toString().equalsIgnoreCase(spellIdOrName)) {
+                    matched = spObj;
+                    break;
+                }
+                try {
+                    Object idVal = spObj.getClass().getMethod("getId").invoke(spObj);
+                    if (idVal != null && idVal.toString().equalsIgnoreCase(spellIdOrName)) {
+                        matched = spObj;
+                        break;
+                    }
+                } catch (Throwable ignored) {}
+            }
+            if (matched == null) return false;
+
+            try {
+                data.getClass().getMethod("learnSpell", spellClass).invoke(data, matched);
+            } catch (Throwable ignored) {}
+            try {
+                data.getClass().getMethod("setSpellEnabled", spellClass, boolean.class).invoke(data, matched, true);
+            } catch (Throwable ignored) {}
+
+            if (forceSlotZero) {
+                boolean placed = false;
+                try {
+                    data.getClass().getMethod("setEquippedSpellAt", int.class, spellClass).invoke(data, 0, matched);
+                    placed = true;
+                } catch (Throwable ignored) {}
+                if (!placed) {
+                    try {
+                        data.getClass().getMethod("autoPlaceOnSpellWheel", spellClass).invoke(data, matched);
+                    } catch (Throwable ignored) {}
+                }
+            } else {
+                try {
+                    data.getClass().getMethod("autoPlaceOnSpellWheel", spellClass).invoke(data, matched);
+                } catch (Throwable ignored) {}
+            }
+            syncToClient(player);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 }

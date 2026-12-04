@@ -38,9 +38,19 @@ public class ModNetwork {
                 SupremeBreakthroughPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER)
         );
+        CHANNEL.registerMessage(
+                2,
+                CastGuiyiSpellPacket.class,
+                CastGuiyiSpellPacket::encode,
+                CastGuiyiSpellPacket::decode,
+                CastGuiyiSpellPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER)
+        );
     }
 
     public static void sendSupremeBreakthrough() { CHANNEL.sendToServer(new SupremeBreakthroughPacket()); }
+
+    public static void sendCastGuiyiSpell() { CHANNEL.sendToServer(new CastGuiyiSpellPacket()); }
 
     public static void sendOriginSelection(String physiqueId, String rootId) {
         CHANNEL.sendToServer(new SelectRealmOriginPacket(physiqueId, rootId));

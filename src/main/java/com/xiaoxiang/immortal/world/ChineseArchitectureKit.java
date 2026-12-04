@@ -243,13 +243,81 @@ public class ChineseArchitectureKit {
             int pxStep = Math.max(4, w / 4);
             int pzStep = Math.max(4, d / 2);
 
-            // Clear interior volume for usable lower hall & clean upper tiers
+            // Clear interior volume on EVERY tier so all floors are walkable, furnished interiors (never empty shells!)
             for (int dx = -w + 1; dx <= w - 1; dx++) {
                 for (int dz = -d + 1; dz <= d - 1; dz++) {
-                    if (tier > 0 && Math.abs(dx) < w - 2 && Math.abs(dz) < d - 2) continue;
                     for (int dy = 0; dy < th; dy++) {
                         ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + dx, curY + dy, cz + dz), Blocks.AIR.defaultBlockState()));
                     }
+                    // Upper tier solid interior flooring
+                    if (tier > 0) {
+                        boolean carpet = (Math.abs(dx) <= 2 && Math.abs(dz) < d - 2);
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + dx, curY - 1, cz + dz), carpet ? pal.jade() : pal.base()));
+                    }
+                }
+            }
+
+            // Rich Interior Architecture: red/gold axial carpet, colonnade pillars, ceiling beams, bookshelves, throne dais & staircases!
+            BlockState carpetSt = pal.pillar().is(Blocks.PURPUR_PILLAR)
+                    ? Blocks.PURPLE_CARPET.defaultBlockState()
+                    : Blocks.RED_CARPET.defaultBlockState();
+            for (int dz = -d + 2; dz <= d - 2; dz++) {
+                for (int dx = -2; dx <= 2; dx++) {
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + dx, curY, cz + dz), carpetSt));
+                }
+            }
+            // Interior load-bearing colonnade pillars + overhead crossbeams + hanging chandeliers
+            int colX = Math.max(4, w / 2);
+            int colZ = Math.max(4, d / 2);
+            for (int sx : new int[]{-colX, colX}) {
+                for (int sz = -colZ; sz <= colZ; sz += Math.max(4, colZ)) {
+                    for (int dy = 0; dy < th; dy++) {
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + sx, curY + dy, cz + sz), pal.pillar()));
+                    }
+                    // Hanging chandelier beside each interior pillar
+                    if (!ruined && th >= 5) {
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + (sx > 0 ? sx - 1 : sx + 1), curY + th - 1, cz + sz), Blocks.CHAIN.defaultBlockState()));
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + (sx > 0 ? sx - 1 : sx + 1), curY + th - 2, cz + sz), pal.hangingLantern()));
+                    }
+                }
+            }
+            // Flanking scripture bookshelves & lecterns along interior side walls
+            if (w >= 10 && d >= 8) {
+                for (int dz = -d + 4; dz <= d - 4; dz += 2) {
+                    for (int sx : new int[]{-w + 2, w - 2}) {
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + sx, curY, cz + dz), Blocks.BOOKSHELF.defaultBlockState()));
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + sx, curY + 1, cz + dz), Blocks.BOOKSHELF.defaultBlockState()));
+                        if (dz % 4 == 0) {
+                            ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + sx, curY + 2, cz + dz), pal.standingLantern()));
+                        }
+                    }
+                }
+            }
+            // Ground-floor Master's Dais & Golden Screen Backdrop at rear
+            if (tier == 0 && d >= 10) {
+                int daisZ = -d + 4;
+                for (int dx = -4; dx <= 4; dx++) {
+                    for (int dz = daisZ - 1; dz <= daisZ + 2; dz++) {
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + dx, curY, cz + dz), pal.trim()));
+                    }
+                }
+                for (int dx = -3; dx <= 3; dx++) {
+                    for (int dy = 1; dy <= 4; dy++) {
+                        BlockState screenSt = (dy == 4 || Math.abs(dx) == 3) ? pal.gold() : pal.chiseled();
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + dx, curY + dy, cz + daisZ - 1), screenSt));
+                    }
+                }
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx, curY + 1, cz + daisZ + 1), pal.gold()));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx - 2, curY + 1, cz + daisZ + 1), Blocks.LECTERN.defaultBlockState()));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + 2, curY + 1, cz + daisZ + 1), Blocks.LECTERN.defaultBlockState()));
+            }
+            // Connecting interior stairway up to next floor along side wall
+            if (tier < tiers - 1 && w >= 12) {
+                int stairX = w - 4;
+                for (int step = 0; step < th; step++) {
+                    int sz = Math.min(d - 3, -d + 4 + step);
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + stairX, curY + step, cz + sz), pal.slab()));
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx + stairX - 1, curY + step, cz + sz), pal.slab()));
                 }
             }
 
@@ -467,58 +535,103 @@ public class ChineseArchitectureKit {
                 bz = startZ + (int) Math.round(Math.sin(ang) * coilR);
             }
 
-            double bodyRad = (t < 0.08) ? 4.8 : Math.max(1.5, 4.4 * (1.0 - t * 0.68));
+            // Sleek tapered serpentine Eastern Dragon proportions (graceful neck -> muscular chest -> tapered sinuous tail)
+            double bodyRad = (t < 0.06) ? 1.55
+                    : (t < 0.16 ? 1.7 + (t - 0.06) * 6.5
+                    : Math.max(0.85, 2.35 * (1.0 - (t - 0.16) * 0.78)));
             int ir = (int) Math.ceil(bodyRad);
+            BlockState scaleMid = Blocks.PRISMARINE_BRICKS.defaultBlockState();
             for (int dx = -ir; dx <= ir; dx++) {
                 for (int dy = -ir; dy <= ir; dy++) {
                     for (int dz = -ir; dz <= ir; dz++) {
-                        double distSq = dx * dx + dy * dy + dz * dz;
-                        if (distSq <= bodyRad * bodyRad && distSq >= (bodyRad - 1.6) * (bodyRad - 1.6)) {
+                        // Slightly elliptical cross-section (taller & narrower like an Eastern dragon)
+                        double normSq = (dx * dx) / (bodyRad * bodyRad * 0.85)
+                                + (dy * dy) / (bodyRad * bodyRad * 1.15)
+                                + (dz * dz) / (bodyRad * bodyRad * 0.85);
+                        if (normSq <= 1.0 && (bodyRad <= 1.5 || normSq >= 0.32)) {
                             BlockState st = (dy <= -ir + 1) ? scaleBelly
-                                    : ((dy >= ir - 1 && Math.abs(dx) <= 1 && i % 2 == 0) ? hornGold : scaleMain);
+                                    : ((dy >= ir - 1 && Math.abs(dx) == 0) ? hornGold
+                                    : (((i + dx + dy) % 3 == 0) ? scaleMid : scaleMain));
                             ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + dx, by + dy, bz + dz), st));
                         }
                     }
                 }
             }
-            // Sculpted dorsal golden spine ridge
-            if (i % 2 == 0 && i > 2 && i < lengthSteps - 4) {
+            // Flowing golden dorsal mane / fin crest along spine
+            if (i >= 2 && i < lengthSteps - 3 && i % 2 == 0) {
                 ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx, by + ir + 1, bz), hornGold));
-                if (i % 4 == 0) ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx, by + ir + 2, bz), hornGold));
+                if (i % 6 == 0 && t < 0.75) {
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx, by + ir + 2, bz), hornGold));
+                }
             }
-            // Sculpted clawed limbs at chest & hips
-            if (i == (int) (lengthSteps * 0.22) || i == (int) (lengthSteps * 0.62)) {
+            // Graceful golden tail tuft at tip
+            if (i == lengthSteps - 1) {
+                for (int k = 1; k <= 4; k++) {
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx, by + k / 2, bz - k), hornGold));
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 1, by + k / 2 + 1, bz - k), Blocks.SEA_LANTERN.defaultBlockState()));
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 1, by + k / 2 + 1, bz - k), hornGold));
+                }
+            }
+            // Four slender clawed dragon limbs reaching out into the clouds
+            if (i == (int) (lengthSteps * 0.24) || i == (int) (lengthSteps * 0.64)) {
                 for (int side : new int[]{-1, 1}) {
-                    for (int k = 1; k <= 6; k++) {
-                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + side * (ir + k / 2), by - k, bz + k / 2), scaleMain));
+                    for (int k = 1; k <= 5; k++) {
+                        int lx = bx + side * (ir + (k <= 3 ? k : 3));
+                        int ly = by - (k <= 2 ? k : 2 + (k - 2));
+                        int lz = bz + k / 2;
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(lx, ly, lz), k >= 4 ? hornGold : scaleMain));
                     }
-                    // 3 Golden claws
-                    for (int c = -1; c <= 1; c++) {
-                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + side * (ir + 3) + c, by - 7, bz + 4), hornGold));
-                    }
+                    // 3 splayed golden talons
+                    int cx0 = bx + side * (ir + 3);
+                    int cy0 = by - 5;
+                    int cz0 = bz + 3;
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx0 - 1, cy0, cz0 + 1), hornGold));
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx0, cy0 - 1, cz0 + 2), hornGold));
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(cx0 + 1, cy0, cz0 + 1), hornGold));
                 }
             }
-            // Detailed Dragon Head: snout, open jaw, white quartz fangs, glowing eyes, swept-back golden antlers
+            // Sculpted Eastern Dragon Head: elongated snout, open jaw, whiskers, glowing pearl, ruby/lantern eyes, branching deer antlers!
             if (i == 0) {
-                for (int sn = 1; sn <= 6; sn++) {
-                    for (int ox = -2; ox <= 2; ox++) {
-                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + ox, by + 1, bz + ir + sn), scaleMain));
-                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + ox, by - 2, bz + ir + sn - 1), scaleBelly));
+                // Upper skull & elongated snout
+                for (int sn = 0; sn <= 6; sn++) {
+                    int hw = (sn <= 2) ? 2 : 1;
+                    for (int ox = -hw; ox <= hw; ox++) {
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + ox, by + 1, bz + sn), sn == 6 ? hornGold : scaleMain));
+                        if (sn <= 3) ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + ox, by + 2, bz + sn), scaleMid));
                     }
                 }
-                // Fangs
-                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 2, by, bz + ir + 5), Blocks.QUARTZ_BLOCK.defaultBlockState()));
-                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 2, by, bz + ir + 5), Blocks.QUARTZ_BLOCK.defaultBlockState()));
-                // Glowing eyes
-                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 3, by + 2, bz + ir + 1), Blocks.SEA_LANTERN.defaultBlockState()));
-                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 3, by + 2, bz + ir + 1), Blocks.SEA_LANTERN.defaultBlockState()));
-                // Swept-back branching golden antlers
-                for (int h = 1; h <= 10; h++) {
-                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 3 - h / 3, by + 3 + h, bz - h / 2), hornGold));
-                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 3 + h / 3, by + 3 + h, bz - h / 2), hornGold));
-                    if (h == 6) {
-                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 6, by + 10, bz - 2), hornGold));
-                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 6, by + 10, bz - 2), hornGold));
+                // Lower jaw slightly open
+                for (int sn = 1; sn <= 5; sn++) {
+                    for (int ox = -1; ox <= 1; ox++) {
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + ox, by - 2, bz + sn), scaleBelly));
+                    }
+                }
+                // White quartz fangs & glowing floating Dragon Pearl in front of jaws!
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 1, by, bz + 5), Blocks.QUARTZ_BLOCK.defaultBlockState()));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 1, by, bz + 5), Blocks.QUARTZ_BLOCK.defaultBlockState()));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx, by, bz + 9), Blocks.SEA_LANTERN.defaultBlockState()));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx, by + 1, bz + 9), Blocks.END_ROD.defaultBlockState()));
+                // Glowing eyes + golden eyebrows
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 2, by + 2, bz + 2), Blocks.OCHRE_FROGLIGHT.defaultBlockState()));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 2, by + 2, bz + 2), Blocks.OCHRE_FROGLIGHT.defaultBlockState()));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 2, by + 3, bz + 1), hornGold));
+                ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 2, by + 3, bz + 1), hornGold));
+                // Flowing golden whiskers curling sideways
+                for (int side : new int[]{-1, 1}) {
+                    for (int wStep = 1; wStep <= 5; wStep++) {
+                        ops.add(new AsyncStructureQueue.BlockOp(
+                                origin.offset(bx + side * (1 + wStep), by + (wStep % 2 == 0 ? 0 : -1), bz + 5 - wStep / 2),
+                                hornGold
+                        ));
+                    }
+                }
+                // Swept-back branching golden deer antlers
+                for (int h = 1; h <= 8; h++) {
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 2 - h / 3, by + 2 + h, bz - h / 2), hornGold));
+                    ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 2 + h / 3, by + 2 + h, bz - h / 2), hornGold));
+                    if (h == 5) {
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx - 5, by + 8, bz - 2), hornGold));
+                        ops.add(new AsyncStructureQueue.BlockOp(origin.offset(bx + 5, by + 8, bz - 2), hornGold));
                     }
                 }
             }

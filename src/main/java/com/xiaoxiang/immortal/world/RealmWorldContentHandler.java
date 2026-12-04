@@ -178,12 +178,20 @@ public class RealmWorldContentHandler {
 
     private static void spawnWildNpcsAndBeasts(ServerLevel level, ChunkPos cp, boolean isSaint) {
         long mobKey = (((long) cp.x) << 32) ^ (cp.z & 0xffffffffL) ^ (isSaint ? 0xCAFE5A17L : 0xCAFE1337L);
+        if (!RealmGeneratedSitesData.get(level).markGenerated(mobKey)) return;
         RandomSource rand = RandomSource.create(level.getSeed() ^ mobKey);
         int baseX = cp.getMinBlockX();
         int baseZ = cp.getMinBlockZ();
 
-        // 1. Wild Immortal/Saint Wandering Cultivators (~14% of newly loaded chunks, never in player's face)
-        if (rand.nextFloat() < 0.14f) {
+        // Respect global local entity cap so the realm stays silky smooth without laggy NPC brawls
+        for (Player p : level.players()) {
+            if (level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(96.0), e -> !(e instanceof Player)).size() >= 4) {
+                return;
+            }
+        }
+
+        // 1. Sparse Wild Immortal/Saint Wandering Cultivators (~1.5% of newly generated chunks)
+        if (rand.nextFloat() < 0.015f) {
             int x = baseX + 4 + rand.nextInt(8);
             int z = baseZ + 4 + rand.nextInt(8);
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
@@ -196,7 +204,7 @@ public class RealmWorldContentHandler {
         }
 
         // 2. Native Main-Mod Spirit/Divine Beasts (~22% of newly loaded chunks)
-        if (rand.nextFloat() < 0.22f) {
+        if (rand.nextFloat() < 0.020f) {
             int x = baseX + 3 + rand.nextInt(10);
             int z = baseZ + 3 + rand.nextInt(10);
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
@@ -215,14 +223,14 @@ public class RealmWorldContentHandler {
         boolean isImmortal = level.dimension().equals(ModDimensions.IMMORTAL_REALM_KEY);
         boolean isSaint = level.dimension().equals(ModDimensions.SAINT_REALM_KEY);
         if (!isImmortal && !isSaint) return;
-        if (level.getGameTime() % 300L != 0L) return;
+        if (level.getGameTime() % 1200L != 0L) return;
 
         RandomSource rand = level.random;
         for (Player p : level.players()) {
             if (p.isSpectator()) continue;
             AABB checkBox = p.getBoundingBox().inflate(96.0);
             int nearby = level.getEntitiesOfClass(LivingEntity.class, checkBox, e -> !(e instanceof Player)).size();
-            if (nearby >= 10) continue;
+            if (nearby >= 4) continue;
 
             double ang = rand.nextDouble() * Math.PI * 2.0;
             double dist = 36.0 + rand.nextDouble() * 28.0;

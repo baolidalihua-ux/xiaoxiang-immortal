@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
@@ -100,6 +101,41 @@ public class SupremeOneBreakthrough {
         }
     }
 
+
+    public static void castGuiyiSpell(ServerPlayer sp) {
+        if (sp == null) return;
+        if (!isRealmOne(sp)) {
+            sp.sendSystemMessage(Component.literal("§c【法术 · 归一】唯有证道至高境「一」者方可施展此唯一法术！"));
+            return;
+        }
+        ServerLevel sLevel = sp.serverLevel();
+        boolean alreadyUnlocked = sp.getPersistentData().getBoolean(NBT_ONE_CREATIVE_UNLOCKED);
+        sLevel.sendParticles(ParticleTypes.END_ROD, sp.getX(), sp.getY() + 1.2, sp.getZ(), 90, 1.5, 1.5, 1.5, 0.12);
+        sLevel.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, sp.getX(), sp.getY() + 1.0, sp.getZ(), 40, 1.0, 1.0, 1.0, 0.15);
+
+        if (!alreadyUnlocked) {
+            sp.getPersistentData().putBoolean(NBT_ONE_CREATIVE_UNLOCKED, true);
+            sp.setGameMode(GameType.CREATIVE);
+            sLevel.playSound(null, sp.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.4F, 1.0F);
+            sp.sendSystemMessage(Component.literal("§f§l【至高法术 · 归一】万象归虚，执掌造化——已解锁【创造模式】！（按 V 键或右键法术可自由切换创造/生存）"));
+        } else {
+            if (sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE) {
+                sp.setGameMode(GameType.SURVIVAL);
+                sLevel.playSound(null, sp.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1.2F);
+                sp.displayClientMessage(Component.literal("§f【法术 · 归一】已归返【生存模式】（0 消耗）"), true);
+            } else {
+                sp.setGameMode(GameType.CREATIVE);
+                sLevel.playSound(null, sp.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.2F);
+                sp.displayClientMessage(Component.literal("§f§l【法术 · 归一】已切入【创造模式】（0 消耗）"), true);
+            }
+        }
+    }
+
+    public static void bindSoleGuiyiSpellSlot(ServerPlayer sp) {
+        XiaoxiangCultivationBridge.learnAndEquipNativeSpell(sp, "shatter_void", true);
+        grantGuiyiSpellIfMissing(sp);
+    }
+
     public static void grantGuiyiSpellIfMissing(ServerPlayer player) {
         if (player == null || !isRealmOne(player)) return;
         if (!hasItem(player, ModItems.SPELL_GUIYI.get())) {
@@ -173,8 +209,7 @@ public class SupremeOneBreakthrough {
                 consumeOne(player, ModItems.DAO_ONE_ITEM.get());
             }
             setStage(player, 3);
-            XiaoxiangCultivationBridge.clearAllNativeSpells(player);
-            grantGuiyiSpellIfMissing(player);
+            bindSoleGuiyiSpellSlot(player);
             enforceOneState(player);
             celebrate(player, "§f§l【大道终极 · 二归一】无瑕道心返本归元，证道至高境界「一」——修为是一，血量是一，万术归寂，唯余唯一法术「归一」（0消耗解锁创造模式）！");
         }
@@ -188,8 +223,7 @@ public class SupremeOneBreakthrough {
         if (player == null) return;
         setStage(player, 3);
         player.getPersistentData().putBoolean(NBT_ONE_UNLOCKED, true);
-        XiaoxiangCultivationBridge.clearAllNativeSpells(player);
-        grantGuiyiSpellIfMissing(player);
+        bindSoleGuiyiSpellSlot(player);
         enforceOneState(player);
         celebrate(player, "§f§l【测试直证 · 一】已直接晋升至高境界「一」：修为=1，血量=1，万术归寂，并已赐予唯一法术「归一」！§7（潜行右键可重置）");
     }
@@ -230,7 +264,6 @@ public class SupremeOneBreakthrough {
             if (sp.getHealth() > 1.0F) sp.setHealth(1.0F);
         }
         XiaoxiangCultivationBridge.setCultivationProgressExact(sp, 1L);
-        XiaoxiangCultivationBridge.clearAllNativeSpells(sp);
     }
 
     @SubscribeEvent

@@ -86,5 +86,7 @@
   "item.xiaoxiang_immortal.scripture_codex_lower_supreme": "Lower Realm Supreme Scripture Codex",
   "item.xiaoxiang_immortal.scripture_codex_lower_body": "Lower Realm Body-Refining Codex",
   "item.xiaoxiang_immortal.spell_guiyi": "Spell: Guiyi (Return to One)",
-  "item.xiaoxiang_immortal.test_ascend_one_token": "[Test] Direct Realm One Token"
+  "item.xiaoxiang_immortal.test_ascend_one_token": "[Test] Direct Realm One Token",
+  "key.xiaoxiang_immortal.cast_guiyi": "Cast Supreme Spell: Guiyi (0 Cost)",
+  "key.categories.xiaoxiang_immortal": "Xiaoxiang Immortal & Saint Realms"
 }

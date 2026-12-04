@@ -97,4 +97,20 @@ public class RealmOriginData {
         double sedimentMult = 1.0 + (qiLayer / 10.0) * p.spellPer10Layers();
         return (1.0 + p.spellBonus()) * (1.0 + r.spellDmgBonus()) * sedimentMult;
     }
+
+    public static int getPhysiqueIndex(Player player) {
+        String id = getPhysique(player);
+        for (int i = 0; i < PHYSIQUES.length; i++) {
+            if (PHYSIQUES[i].id().equals(id)) return i;
+        }
+        return -1;
+    }
+
+    public static int getRootIndex(Player player) {
+        String id = getSpiritRoot(player);
+        for (int i = 0; i < ROOTS.length; i++) {
+            if (ROOTS[i].id().equals(id)) return i;
+        }
+        return -1;
+    }
 }

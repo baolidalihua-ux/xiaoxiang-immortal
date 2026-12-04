@@ -86,5 +86,7 @@
   "item.xiaoxiang_immortal.scripture_codex_lower_supreme": "下界极道合卷",
   "item.xiaoxiang_immortal.scripture_codex_lower_body": "下界炼体合卷",
   "item.xiaoxiang_immortal.spell_guiyi": "法术·归一",
-  "item.xiaoxiang_immortal.test_ascend_one_token": "【测试】直证「一」境令牌"
+  "item.xiaoxiang_immortal.test_ascend_one_token": "【测试】直证「一」境令牌",
+  "key.xiaoxiang_immortal.cast_guiyi": "施展至高法术「归一」（0消耗）",
+  "key.categories.xiaoxiang_immortal": "潇湘仙圣界"
 }

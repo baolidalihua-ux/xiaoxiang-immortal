@@ -2,23 +2,42 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "name": "xiaoxiang_cultivation:chests/secret_immortal"
-        }
-      ]
-    },
-    {
       "rolls": {
         "min": 2,
-        "max": 4
+        "max": 3
       },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:nine_turn_immortal_pill",
+          "name": "xiaoxiang_immortal:immortal_jade_block",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:immortal_lotus_seeds",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:immortal_lotus",
           "weight": 10,
           "functions": [
             {
@@ -32,22 +51,33 @@
         },
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:immortal_lotus_seeds",
-          "weight": 12,
+          "name": "xiaoxiang_immortal:nine_turn_immortal_pill",
+          "weight": 6,
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "min": 2,
-                "max": 4
-              }
+              "count": 1
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "conditions": [
+        {
+          "condition": "forge:mod_loaded",
+          "modid": "primordial_xiaoxiang_bridge"
+        }
+      ],
+      "entries": [
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:immortal_jade_block",
-          "weight": 10,
+          "name": "primordial_xiaoxiang_bridge:celestial_stone",
+          "weight": 12,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -60,8 +90,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:taixu_immortal_sword",
-          "weight": 3
+          "name": "primordial_xiaoxiang_bridge:divine_stone",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ]
     },
@@ -70,24 +109,24 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.65
+          "chance": 0.1
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:jiuxiao_sword_scripture",
-          "weight": 8
+          "weight": 6
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:qionghua_frost_scripture",
-          "weight": 7
+          "weight": 6
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:tianhuang_flame_scripture",
-          "weight": 6
+          "weight": 5
         },
         {
           "type": "minecraft:item",
@@ -97,17 +136,17 @@
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:spell_sword_rain",
-          "weight": 8
+          "weight": 6
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:spell_void_blink",
-          "weight": 7
+          "weight": 6
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:spell_jade_heal",
-          "weight": 6
+          "weight": 5
         }
       ]
     },
@@ -116,7 +155,7 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.3
+          "chance": 0.03
         }
       ],
       "entries": [
@@ -142,44 +181,49 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.12
+          "chance": 0.02
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:taixu_immortal_sword",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "xiaoxiang_immortal:jiuxiao_immortal_bell",
-          "weight": 6
+          "weight": 5
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:qinglian_jade_gourd",
-          "weight": 6
+          "weight": 5
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:tianhuang_flame_fan",
-          "weight": 5
+          "weight": 4
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:immortal_crown",
-          "weight": 5
+          "weight": 4
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:immortal_robe",
-          "weight": 4
+          "weight": 3
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:immortal_leggings",
-          "weight": 4
+          "weight": 3
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:immortal_boots",
-          "weight": 5
+          "weight": 4
         }
       ]
     }

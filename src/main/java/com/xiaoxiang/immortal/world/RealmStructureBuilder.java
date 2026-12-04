@@ -99,7 +99,10 @@ public class RealmStructureBuilder {
             BlockPos corePos, BlockPos plazaPos, BlockPos alchemyPos, BlockPos refiningPos,
             ChineseArchitectureKit.Palette pal, boolean saintTier
     ) {
-        ops.add(new AsyncStructureQueue.BlockOp(corePos, resolveNativeBlockOr("sect_core", pal.gold())));
+        BlockState sectCoreLower = NativeSectBridge.withUpperProperty(resolveNativeBlockOr("sect_core", pal.gold()), false);
+        BlockState sectCoreUpper = NativeSectBridge.withUpperProperty(resolveNativeBlockOr("sect_core", pal.gold()), true);
+        ops.add(new AsyncStructureQueue.BlockOp(corePos, sectCoreLower));
+        ops.add(new AsyncStructureQueue.BlockOp(corePos.above(), sectCoreUpper));
         ops.add(new AsyncStructureQueue.BlockOp(plazaPos.offset(0, 0, 8), resolveNativeBlockOr("sect_task_board", Blocks.LECTERN.defaultBlockState())));
         ops.add(new AsyncStructureQueue.BlockOp(plazaPos, resolveNativeBlockOr("immortal_formation_core_plate", pal.jade())));
         ops.add(new AsyncStructureQueue.BlockOp(plazaPos.offset(-10, 0, 0), resolveNativeBlockOr("immortal_qi_gathering_flag", pal.light())));
@@ -140,10 +143,30 @@ public class RealmStructureBuilder {
                     saintTier ? TAG_SAINT_BOSS : TAG_IMMORTAL_BOSS);
             return;
         }
+        // Auto-link any placed FormationCorePlateBlockEntity & surrounding FormationFlagBlocks within the sect plaza
+        try {
+            BlockPos foundDisk = null;
+            java.util.List<BlockPos> foundFlags = new java.util.ArrayList<>();
+            for (int dx = -48; dx <= 48; dx++) {
+                for (int dz = -48; dz <= 64; dz++) {
+                    for (int dy = -12; dy <= 10; dy++) {
+                        BlockPos scan = corePos.offset(dx, dy, dz);
+                        ResourceLocation rk = ForgeRegistries.BLOCKS.getKey(level.getBlockState(scan).getBlock());
+                        if (rk == null || !rk.getNamespace().equals("xiaoxiang_cultivation")) continue;
+                        if (rk.getPath().contains("formation_core_plate")) foundDisk = scan;
+                        else if (rk.getPath().endsWith("_flag")) foundFlags.add(scan);
+                    }
+                }
+            }
+            if (foundDisk != null && !foundFlags.isEmpty()) {
+                NativeSectBridge.linkFormationDiskAndFlags(level, foundDisk, foundFlags.toArray(new BlockPos[0]));
+            }
+        } catch (Throwable ignored) {}
+
         NativeSectBridge.SectHandle sect = NativeSectBridge.registerGeneratedSect(level, corePos, saintTier);
         String pre = (sect != null) ? ((saintTier ? "§d" : "§b") + sect.sectName() + "·") : (saintTier ? "§d圣宗·" : "§b仙宗·");
-        String[] titles = {"宗主", "大长老", "护法长老", "丹堂堂主", "器堂堂主", "藏经阁主", "执法长老", "核心真传", "核心真传", "内门弟子", "山门护卫", "山门护卫"};
-        String[] roles = {"MASTER", "GRAND_ELDER", "ELDER", "ELDER", "ELDER", "ELDER", "ELDER", "DIRECT_DISCIPLE", "DIRECT_DISCIPLE", "INNER_DISCIPLE", "GUARD_DISCIPLE", "GUARD_DISCIPLE"};
+        String[] titles = {"宗主", "大长老", "丹堂堂主", "器堂堂主"};
+        String[] roles = {"MASTER", "GRAND_ELDER", "ELDER", "ELDER"};
         for (int i = 0; i < Math.min(npcPositions.length, titles.length); i++) {
             var npc = NativeCultivatorSpawner.spawnCultivator(level, npcPositions[i], saintTier, false, pre + titles[i], null);
             NativeSectBridge.bindNpcToSect(npc, sect, roles[i]);

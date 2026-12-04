@@ -8,6 +8,7 @@ import com.xiaoxiang.immortal.event.GrowthScriptureEvents;
 import com.xiaoxiang.immortal.event.RealmArmorEvents;
 import com.xiaoxiang.immortal.event.RealmOriginEvents;
 import com.xiaoxiang.immortal.event.TianjiEncounterManager;
+import com.xiaoxiang.immortal.compat.NativeSectBridge;
 import com.xiaoxiang.immortal.origin.SupremeOneBreakthrough;
 import com.xiaoxiang.immortal.network.ModNetwork;
 import com.xiaoxiang.immortal.event.SpiritFieldEvents;
@@ -41,6 +42,7 @@ public class XiaoxiangImmortalMod {
         MinecraftForge.EVENT_BUS.register(RealmOriginEvents.class);
         MinecraftForge.EVENT_BUS.register(TianjiEncounterManager.class);
         MinecraftForge.EVENT_BUS.register(SupremeOneBreakthrough.class);
+        MinecraftForge.EVENT_BUS.register(NativeSectBridge.class);
         ModNetwork.register();
         MinecraftForge.EVENT_BUS.register(AsyncStructureQueue.class);
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);

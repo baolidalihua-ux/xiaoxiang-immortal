@@ -2,23 +2,42 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "name": "xiaoxiang_cultivation:chests/secret_immortal"
-        }
-      ]
-    },
-    {
       "rolls": {
         "min": 2,
-        "max": 4
+        "max": 3
       },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:hongmeng_saint_pill",
+          "name": "xiaoxiang_immortal:hongmeng_stone",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_herb_seeds",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_herb",
           "weight": 10,
           "functions": [
             {
@@ -32,35 +51,101 @@
         },
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:hongmeng_herb_seeds",
+          "name": "xiaoxiang_immortal:hongmeng_saint_pill",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 1,
+        "max": 2
+      },
+      "conditions": [
+        {
+          "condition": "forge:mod_loaded",
+          "modid": "primordial_xiaoxiang_bridge"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primordial_xiaoxiang_bridge:divine_stone",
           "weight": 12,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "min": 2,
-                "max": 4
+                "max": 5
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:hongmeng_stone",
-          "weight": 10,
+          "name": "primordial_xiaoxiang_bridge:primordial_stone",
+          "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 2,
-                "max": 6
+                "min": 1,
+                "max": 2
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.08
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:taichu_star_scripture",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:hongmeng_saint_sword",
+          "name": "xiaoxiang_immortal:hongmeng_thunder_scripture",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hunyuan_immortal_scripture",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:void_time_scripture",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:spell_chaos_meteor",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:spell_saint_domain",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:spell_dao_annihilation",
           "weight": 3
         }
       ]
@@ -70,53 +155,7 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.45
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:taichu_star_scripture",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:hongmeng_thunder_scripture",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:hunyuan_immortal_scripture",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:void_time_scripture",
-          "weight": 1
-        },
-        {
-          "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:spell_chaos_meteor",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:spell_saint_domain",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "xiaoxiang_immortal:spell_dao_annihilation",
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.3
+          "chance": 0.03
         }
       ],
       "entries": [
@@ -142,10 +181,15 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.12
+          "chance": 0.02
         }
       ],
       "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiaoxiang_immortal:hongmeng_saint_sword",
+          "weight": 4
+        },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:taichu_chaos_mirror",
@@ -164,22 +208,22 @@
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:saint_crown",
-          "weight": 5
+          "weight": 4
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:saint_robe",
-          "weight": 4
+          "weight": 3
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:saint_leggings",
-          "weight": 4
+          "weight": 3
         },
         {
           "type": "minecraft:item",
           "name": "xiaoxiang_immortal:saint_boots",
-          "weight": 5
+          "weight": 4
         }
       ]
     }
