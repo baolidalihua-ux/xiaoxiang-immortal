@@ -291,6 +291,35 @@ public class XiaoxiangCultivationBridge {
         return new long[]{actualQi, actualProgress};
     }
 
+    public static void grantPillBonuses(Player player, long qiGain, long progressGain,
+                                        int lifespanYears, int allStatsBonus, int freeAttrs) {
+        Object data = getCultivationData(player);
+        if (data == null) return;
+        try {
+            if (qiGain > 0 && restoreQiLongMethod != null) {
+                restoreQiLongMethod.invoke(data, qiGain);
+            }
+            if (progressGain > 0) {
+                if (grantCultivationFoodMethod != null) {
+                    grantCultivationFoodMethod.invoke(data, progressGain);
+                } else if (setProgressLongMethod != null) {
+                    setProgressLongMethod.invoke(data, getCultivationProgress(player) + progressGain);
+                }
+            }
+            if (lifespanYears > 0 && getLifespanBonusMethod != null && setLifespanBonusIntMethod != null) {
+                int curL = ((Number) getLifespanBonusMethod.invoke(data)).intValue();
+                setLifespanBonusIntMethod.invoke(data, curL + lifespanYears);
+            }
+            if (allStatsBonus > 0 && addAllZhenyuanIntMethod != null) {
+                addAllZhenyuanIntMethod.invoke(data, allStatsBonus);
+            }
+            if (freeAttrs > 0 && grantFreeAttrsIntMethod != null) {
+                grantFreeAttrsIntMethod.invoke(data, freeAttrs);
+            }
+            syncToClient(player);
+        } catch (Throwable ignored) {}
+    }
+
     public static void addQiAndProgress(Player player, double qiBonus, double progressBonus) {
         Object data = getCultivationData(player);
         if (data == null) return;
