@@ -140,6 +140,14 @@ public class XiaoxiangCultivationBridge {
         } catch (Throwable ignored) { return null; }
     }
 
+    private static Optional<Object> getData(Player player) {
+        return Optional.ofNullable(getCultivationData(player));
+    }
+
+    private static void syncToClient(Player player, Object ignoredData) {
+        syncToClient(player);
+    }
+
     public static void syncToClient(Player player) {
         if (!(player instanceof ServerPlayer serverPlayer)) return;
         Object data = getCultivationData(serverPlayer);
